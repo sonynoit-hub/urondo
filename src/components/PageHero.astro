@@ -43,16 +43,16 @@ const { title, subtitle, variant = "green" } = Astro.props;
   }
 
   .page-hero h1 {
-    font-size: clamp(2.25rem, 4.25vw, 3.8rem);
-    letter-spacing: 0.08em;
-    line-height: 1.08;
+    font-size: clamp(1.6rem, 4.25vw, 3rem);
+    letter-spacing: 0.035em;
+    line-height: 1.35;
     margin: 0;
   }
 
   .page-hero p {
-    color: rgba(255, 255, 255, 0.82);
+    color: #fff;
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.8;
     margin: 0.85rem 0 0;
     max-width: 56rem;
   }
@@ -61,7 +61,7 @@ const { title, subtitle, variant = "green" } = Astro.props;
     background:
       linear-gradient(90deg, rgba(166, 44, 38, 0.08) 1px, transparent 1px),
       linear-gradient(rgba(166, 44, 38, 0.08) 1px, transparent 1px),
-      #f6df2a;
+      #f7e59c;
     background-size: 32px 32px;
     border-bottom: 1px solid rgba(88, 66, 18, 0.22);
     color: #28251f;
@@ -73,6 +73,6 @@ const { title, subtitle, variant = "green" } = Astro.props;
   }
 
   .page-hero-yellow p {
-    color: rgba(40, 37, 31, 0.72);
+    color: #403619;
   }
 </style>

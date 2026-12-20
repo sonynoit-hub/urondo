@@ -11,10 +11,10 @@ export const site = {
 export const mainNav: NavItem[] = [
   { label: "ホーム", href: "/" },
   {
-    label: "施術案内",
+    label: "気功療法",
     href: "/about",
     children: [
-      { label: "リャン気功エネルギー", href: "/about" },
+      { label: "梁気功とは", href: "/about" },
       { label: "通院施術", href: "/treatments/in-person" },
       { label: "遠隔念力気功", href: "/treatments/remote" },
       { label: "個別指導", href: "/treatments/private-instruction" },

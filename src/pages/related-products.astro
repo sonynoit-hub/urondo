@@ -371,7 +371,7 @@ const talismans = [
     letter-spacing: 0.03em;
     line-height: 1.45;
     margin: 0 0 0.9rem;
-    white-space: nowrap;
+    text-wrap: balance;
   }
 
   .product-copy > p {
@@ -406,7 +406,7 @@ const talismans = [
 
   .dvd-list li {
     color: var(--muted);
-    font-size: 0.78rem;
+    font-size: var(--label-size);
     line-height: 1.45;
   }
 
@@ -428,7 +428,7 @@ const talismans = [
 
   .purchase-label {
     color: #f6df2a;
-    font-size: 0.78rem;
+    font-size: var(--label-size);
     font-weight: 700;
     letter-spacing: 0.14em;
     margin-bottom: 0.25rem !important;
@@ -437,7 +437,7 @@ const talismans = [
   .purchase-banner a {
     border: 1px solid rgba(255, 255, 255, 0.55);
     flex: 0 0 auto;
-    font-family: Georgia, "Times New Roman", serif;
+    font-variant-numeric: tabular-nums;
     padding: 0.85rem 1rem;
   }
 
@@ -469,7 +469,7 @@ const talismans = [
 
   .sale-period span {
     color: var(--poster-red);
-    font-size: 0.78rem;
+    font-size: var(--label-size);
     font-weight: 700;
   }
 
@@ -497,7 +497,7 @@ const talismans = [
 
   .talisman-intro figcaption {
     color: #7e321f;
-    font-size: 0.78rem;
+    font-size: var(--label-size);
     letter-spacing: 0.12em;
     margin-top: 1rem;
     text-align: center;
@@ -543,7 +543,7 @@ const talismans = [
   }
 
   .talisman-price small {
-    font-size: 0.75rem;
+    font-size: var(--label-size);
   }
 
   .talisman-grid {
@@ -616,7 +616,7 @@ const talismans = [
     align-content: center;
     display: grid;
     gap: 0.5rem;
-    grid-template-rows: 1.6em 1.7em;
+    grid-template-rows: auto auto;
     margin-inline: auto;
     width: 100%;
   }
@@ -628,7 +628,7 @@ const talismans = [
   .talisman-card:not(.is-featured) .talisman-heading {
     align-items: flex-end;
     display: flex;
-    height: 1.6em;
+    min-height: 1.6em;
     text-align: center;
   }
 
@@ -638,7 +638,7 @@ const talismans = [
     border-radius: 50%;
     color: var(--poster-red);
     display: flex;
-    font-family: Georgia, "Times New Roman", serif;
+    font-variant-numeric: tabular-nums;
     font-size: 1rem;
     font-weight: 700;
     height: 1.9rem;
@@ -660,16 +660,16 @@ const talismans = [
   }
 
   .talisman-card:not(.is-featured) h3 {
-    font-size: clamp(0.82rem, 1.3vw, 0.94rem);
+    font-size: 1rem;
     letter-spacing: 0;
     text-align: center;
-    white-space: nowrap;
+    text-wrap: balance;
     width: 100%;
   }
 
   .talisman-card p {
     color: #6a5f31;
-    font-size: 0.86rem;
+    font-size: var(--label-size);
     line-height: 1.7;
     margin: 0.55rem 0 0;
     min-height: 1.7em;
@@ -677,11 +677,11 @@ const talismans = [
   }
 
   .talisman-card:not(.is-featured) .talisman-detail {
-    font-size: 0.82rem;
-    height: 1.7em;
+    font-size: var(--label-size);
+    min-height: 1.7em;
     margin: 0;
     text-align: center;
-    white-space: nowrap;
+    text-wrap: balance;
   }
 
   .talisman-card.is-featured h3 {
@@ -744,7 +744,7 @@ const talismans = [
 
   .application-index {
     color: #f6df2a;
-    font-size: 0.75rem;
+    font-size: var(--label-size);
     font-weight: 700;
     letter-spacing: 0.14em;
     margin: 0;
