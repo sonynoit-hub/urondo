@@ -1,6 +1,13 @@
 ---
 import { mainNav, site } from "../content/site";
 
+const headerNav = [...mainNav];
+const classesIndex = headerNav.findIndex((item) => item.href === "/classes");
+const aboutIndex = headerNav.findIndex((item) => item.href === "/about");
+if (aboutIndex >= 0 && classesIndex > aboutIndex) {
+  headerNav.splice(aboutIndex, 0, ...headerNav.splice(classesIndex, 1));
+}
+
 const currentPath = Astro.url.pathname;
 const highlightedLabel = "お知らせ";
 
@@ -22,7 +29,7 @@ const isCurrentPath = (href?: string) =>
     <div class="header-actions">
       <nav class="desktop-nav" aria-label="メインメニュー">
         <ul class="nav-list">
-          {mainNav.map((item) => {
+          {headerNav.map((item) => {
             const itemIsCurrent = Boolean(
               isCurrentPath(item.href) ||
               item.children?.some((child) => isCurrentPath(child.href))
@@ -83,7 +90,7 @@ const isCurrentPath = (href?: string) =>
         <div class="mobile-menu-panel">
           <nav aria-label="メインメニュー">
             <ul class="mobile-nav-list">
-              {mainNav.map((item) => {
+              {headerNav.map((item) => {
                 const itemIsCurrent = Boolean(
                   isCurrentPath(item.href) ||
                   item.children?.some((child) => isCurrentPath(child.href))

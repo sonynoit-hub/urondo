@@ -5,11 +5,10 @@ import page from "../content/about";
 ---
 
 <MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.title} subtitle="" />
+  <PageHero title={page.introduction.title} subtitle="" />
 
   <div class="container content-section qigong">
     <section>
-      <h2>{page.introduction.title}</h2>
       {page.introduction.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </section>
 

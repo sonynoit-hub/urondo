@@ -1,126 +1,166 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 import PageHero from "../../components/PageHero.astro";
-import page from "../../content/classes-kitasenju-advanced";
+import ClassReferenceGallery from "../../components/ClassReferenceGallery.astro";
+import VenueIntro from "../../components/VenueIntro.astro";
+import page, { referenceTitles } from "../../content/classes-kitasenju-advanced";
 
-const [
-  scheduleSection,
-  locationSection,
-  feeSection,
-  applicationSection,
-  eligibilitySection,
-  _contentSection,
-  goalsSection,
-  roleSection
-] = page.sections ?? [];
-
-const usesEmbeddedMarkers = (bullets?: string[]) =>
-  Boolean(
-    bullets?.length &&
-      bullets.every((bullet) => /^(（.+?）|[①-⑳]|※)/.test(bullet.trim()))
-  );
-
-const overviewRows = [scheduleSection, locationSection, feeSection, applicationSection].filter(Boolean);
-const deepCards = [goalsSection, roleSection].filter(Boolean);
-const eligibilityItems =
-  eligibilitySection?.bullets?.filter((bullet) => !bullet.trim().startsWith("※")) ?? [];
-const eligibilityNote = eligibilitySection?.bullets?.find((bullet) => bullet.trim().startsWith("※"));
+const images = [
+  [613, 841], [605, 841], [605, 857], [602, 857],
+  [603, 858], [604, 858], [604, 859], [604, 859]
+].map(([width, height], index) => ({
+  src: `/images/kitasenju/${index + 1}.jpg`,
+  title: referenceTitles[index],
+  alt: `${referenceTitles[index]}の解説資料`,
+  width,
+  height
+}));
 ---
 
-<MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
+<MainLayout title={page.title} description={`${page.title}の開講日、場所、受講料、申込方法と修練の内容。`}>
+  <PageHero title="北千住上級者向け特別師範教室" subtitle={page.heroIntro} />
+  <div class="container advanced">
+    <VenueIntro
+      overview={page.overview}
+      src="/images/source-extracted/classes-overview/classes-overview-03.png"
+      alt="受講者が体を動かしている北千住教室の様子"
+    />
 
-  <section class="class-detail-hero-support class-detail-hero-support-kitasenju">
-    <div class="container class-detail-hero-shell class-detail-hero-shell-kitasenju class-detail-hero-shell-single">
-      <figure class="class-detail-hero-media class-detail-hero-media-banner class-detail-hero-media-plain">
+    <div class="class-detail-info-panel">
+      <section class="class-detail-info-row">
+        <h2>開講日</h2>
+        <p>{page.schedule}</p>
+      </section>
+      <section class="class-detail-info-row">
+        <h2>場所</h2>
+        <p>{page.venue}<br />{page.address}</p>
+      </section>
+      <section class="class-detail-info-row">
+        <h2>受講料</h2>
+        <div>
+          {page.fees.map((fee) => (
+            <div class="fee">
+              <p>{fee.text}</p>
+              <strong>{fee.tax}</strong>
+              {fee.note && <p>{fee.note}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section class="class-detail-info-row">
+        <h2>申込方法</h2>
+        <p>
+          メールまたは<a href="/contact">お問い合わせフォーム</a>よりお申し込みください。<br />
+          メール：<a href={`mailto:${page.email}`}>{page.email}</a>
+        </p>
+      </section>
+    </div>
+
+    <ClassReferenceGallery images={images}>
+      <div class="materials">
+        <h2 id="classes-reference-title">講座内容</h2>
+        <p>{page.content}</p>
         <img
           src="/images/source-extracted/classes-kitasenju-advanced/classes-kitasenju-advanced-01.jpeg"
-          alt="心と体大元気365日の人体改造企画のバナー"
+          alt="日本不老不死科学研究の入門　心と体大元気365日の人体改造企画"
           width="920"
           height="257"
-          loading="eager"
+          loading="lazy"
         />
-      </figure>
-    </div>
-  </section>
-
-  {overviewRows.length > 0 && (
-    <section class="content-section class-detail-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading class-detail-heading">
-          <h2>開催概要</h2>
-        </div>
-
-        <div class="class-detail-info-panel class-detail-info-panel-kitasenju">
-          {overviewRows.map((section) => (
-            <article class="class-detail-info-row">
-              {section?.title && <h3>{section.title}</h3>}
-              <div class="class-detail-prose">
-                {section?.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-                {section?.bullets && (
-                  <ul class:list={["class-detail-line-list", usesEmbeddedMarkers(section.bullets) && "class-detail-line-list-plain"]}>
-                    {section.bullets.map((bullet) => <li data-note={bullet.trim().startsWith("※") ? "true" : undefined}>{bullet}</li>)}
-                  </ul>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+        <p>資料を選ぶと拡大してご覧いただけます。</p>
       </div>
+    </ClassReferenceGallery>
+
+    <section class="card">
+      <h2>{page.goalsTitle}</h2>
+      {page.goals.map((text) => <p>{text}</p>)}
+      <ul>{page.terms.map((term) => <li>{term}</li>)}</ul>
     </section>
-  )}
-
-  {eligibilitySection && (
-    <section class="content-section class-detail-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading class-detail-heading">
-          <h2>{eligibilitySection.title}</h2>
-        </div>
-
-        <article class="class-detail-eligibility-card class-detail-eligibility-card-kitasenju">
-          <div class="class-detail-prose">
-            {eligibilitySection.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-          </div>
-
-          {eligibilityItems.length > 0 && (
-            <div class="class-detail-criteria-grid class-detail-criteria-grid-kitasenju">
-              {eligibilityItems.map((bullet, index) => (
-                <article class="class-detail-criteria-card">
-                  <span class="class-detail-criteria-index">{String(index + 1).padStart(2, "0")}</span>
-                  <p>{bullet}</p>
-                </article>
-              ))}
-            </div>
-          )}
-
-          {eligibilityNote && (
-            <p class="class-detail-criteria-note">{eligibilityNote}</p>
-          )}
-        </article>
-      </div>
+    <section class="card">
+      <h2>{page.rolesTitle}</h2>
+      {page.roles.map((text) => <p>{text}</p>)}
     </section>
-  )}
-
-  {deepCards.length > 0 && (
-    <section class="content-section class-detail-section">
-      <div class="container">
-        <div class="class-detail-meta-grid class-detail-meta-grid-kitasenju">
-          {deepCards.map((section) => (
-            <article class="class-detail-meta-card">
-              {section?.title && <h3>{section.title}</h3>}
-              <div class="class-detail-prose">
-                {section?.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-                {section?.bullets && (
-                  <ul class:list={["class-detail-line-list", usesEmbeddedMarkers(section.bullets) && "class-detail-line-list-plain"]}>
-                    {section.bullets.map((bullet) => <li data-note={bullet.trim().startsWith("※") ? "true" : undefined}>{bullet}</li>)}
-                  </ul>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
+  </div>
 </MainLayout>
+
+<style>
+  .advanced {
+    display: grid;
+    gap: 2rem;
+    padding-top: 1.5rem;
+    line-height: 1.85;
+  }
+
+  h2, p {
+    margin: 0;
+  }
+
+  h2 {
+    color: var(--accent);
+    font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .class-detail-info-row h2 {
+    font-size: 1.1rem;
+    color: var(--gold-text);
+    margin: 0;
+  }
+
+  .fee + .fee {
+    border-top: 1px solid var(--border);
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+  }
+
+  strong, a {
+    color: var(--accent);
+  }
+
+  a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .materials {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .materials img {
+    margin: 1.25rem auto;
+    height: auto;
+    border-radius: 14px;
+  }
+
+  .advanced :global(.class-detail-poster-grid) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .card p + p {
+    margin-top: 0.75rem;
+  }
+
+  ul {
+    margin-bottom: 0;
+    padding-left: 1.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .advanced :global(.class-detail-poster-grid) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .advanced :global(.class-detail-poster-card) {
+      padding: 0.4rem;
+      border-radius: 12px;
+    }
+
+    .card, .class-detail-info-row {
+      padding: 1rem;
+    }
+  }
+</style>

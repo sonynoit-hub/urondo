@@ -57,14 +57,6 @@
 - Fee / schedule
 - CTA
 
-## Special Remote Treatment `/treatments/special-remote`
-- Hero
-- Overview
-- Timing / occasions
-- Participation method
-- Fees / notes
-- CTA
-
 ## Classes Landing `/classes`
 - Hero
 - Classroom overview

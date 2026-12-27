@@ -16,8 +16,7 @@
 ├── /treatments
 │   ├── /treatments/in-person
 │   ├── /treatments/remote
-│   ├── /treatments/private-instruction
-│   └── /treatments/special-remote
+│   └── /treatments/private-instruction
 ├── /classes
 │   ├── /classes/shin-nakano
 │   ├── /classes/ginza
@@ -38,7 +37,6 @@
 - `2.2通院施術.docx` -> In-Person Treatment
 - `2.3遠隔治療.docx` -> Remote Treatment
 - `2.4梁蔭全先生の個別指導.docx` -> Private Instruction
-- `2.5特別遠隔施術.docx` -> Special Remote Treatment
 - `3-1講師紹介.docx` -> Classes landing teacher introduction
 - `3-2教室介绍.docx` -> Classes landing overview and Access
 - `3-3新中野教室.docx` -> Shin-Nakano Class

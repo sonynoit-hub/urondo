@@ -26,24 +26,14 @@ const mapUrl = (address: string) =>
             )}
           </figure>
 
-          <div class="access-location-copy">
-            {location.subtitle && <p class="location-subtitle">{location.subtitle}</p>}
+          <div class="location-heading">
             <h2>{location.name}</h2>
+            {location.subtitle && <p class="location-subtitle">{location.subtitle}</p>}
+          </div>
 
-            <div class="location-address">
-              <p class="location-label">住所</p>
-              <address>{location.address}</address>
-            </div>
-
-            {location.access && (
-              <div class="location-routes">
-                <h3>アクセス</h3>
-                <ul>
-                  {location.access.map((route) => <li>{route}</li>)}
-                </ul>
-              </div>
-            )}
-
+          <div class="location-address">
+            <p class="location-label">住所</p>
+            <address>{location.address.split(" ")[0]}<br />{location.address.split(" ").slice(1).join(" ")}</address>
             <a
               class="map-link"
               href={mapUrl(location.address)}
@@ -53,6 +43,16 @@ const mapUrl = (address: string) =>
               Googleマップで見る <span aria-hidden="true">↗</span>
             </a>
           </div>
+
+          {location.access && (
+            <div class="location-routes">
+              <h3>アクセス</h3>
+              {location.station && <p>{location.station}</p>}
+              <ul>
+                {location.access.map((route) => <li>{route}</li>)}
+              </ul>
+            </div>
+          )}
         </article>
       ))}
     </div>
@@ -66,7 +66,8 @@ const mapUrl = (address: string) =>
 
   .locations-list {
     display: grid;
-    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 1.5rem);
   }
 
   .access-location {
@@ -74,7 +75,10 @@ const mapUrl = (address: string) =>
     border: 1px solid var(--border);
     box-shadow: 0 18px 48px rgba(44, 36, 24, 0.08);
     display: grid;
-    grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1.28fr);
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    border-radius: 1rem;
+    padding-bottom: 1.4rem;
     overflow: hidden;
     scroll-margin-top: 7rem;
   }
@@ -84,7 +88,8 @@ const mapUrl = (address: string) =>
     border: 0;
     box-shadow: none;
     margin: 0;
-    min-height: 430px;
+    aspect-ratio: 16 / 10;
+    width: 100%;
     outline: 0;
     overflow: hidden;
     position: relative;
@@ -111,22 +116,25 @@ const mapUrl = (address: string) =>
     transform: scale(1.018);
   }
 
-  .access-location-copy {
-    align-self: center;
-    padding: clamp(2rem, 5vw, 4rem);
+  .access-location > :not(figure) {
+    margin-inline: clamp(1rem, 1.8vw, 1.4rem);
+  }
+
+  .location-heading {
+    padding: 1.2rem 0;
   }
 
   .location-subtitle {
     color: var(--gold-text);
     font-size: var(--label-size);
     font-weight: 700;
-    letter-spacing: 0.12em;
-    margin: 0 0 0.7rem;
+    letter-spacing: 0.03em;
+    margin: 0.35rem 0 0;
   }
 
-  .access-location-copy h2 {
+  .location-heading h2 {
     color: var(--accent);
-    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-size: clamp(1.45rem, 2.3vw, 1.75rem);
     letter-spacing: 0.06em;
     line-height: 1.2;
     margin: 0;
@@ -136,9 +144,8 @@ const mapUrl = (address: string) =>
     border-bottom: 1px solid var(--border);
     border-top: 1px solid var(--border);
     display: grid;
-    gap: 1rem;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    margin-top: 1.6rem;
+    gap: 0.35rem;
+    grid-template-rows: auto 1fr auto;
     padding: 1.15rem 0;
   }
 
@@ -157,7 +164,7 @@ const mapUrl = (address: string) =>
   }
 
   .location-routes {
-    margin-top: 1.5rem;
+    margin-top: 1.15rem;
   }
 
   .location-routes h3 {
@@ -201,37 +208,21 @@ const mapUrl = (address: string) =>
     font-size: 0.9rem;
     font-weight: 700;
     gap: 1rem;
-    margin-top: 1.7rem;
+    justify-self: start;
+    margin-top: 0.45rem;
     padding-bottom: 0.35rem;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
+    .locations-list {
+      max-width: 36rem;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1.5rem;
+    }
+
     .access-location {
-      grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
-    }
-
-    .access-location-media {
-      min-height: 390px;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .access-location {
-      grid-template-columns: 1fr;
-    }
-
-    .access-location-media {
-      aspect-ratio: 16 / 10;
-      min-height: 0;
-    }
-
-    .access-location-copy {
-      padding: 1.6rem;
-    }
-
-    .location-address {
-      gap: 0.5rem;
-      grid-template-columns: 1fr;
+      grid-row: auto;
+      grid-template-rows: auto;
     }
   }
 

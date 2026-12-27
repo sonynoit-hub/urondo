@@ -1,10 +1,10 @@
 import type { PageData } from "./types";
 
 const page: PageData = {
-  title: "遠隔治療",
+  title: "遠隔念力気功",
   description: "遠隔念力気功療法のご案内。",
-  heroTitle: "遠隔治療",
-  heroIntro: "梁蔭全先生の遠隔念力気功療法とは",
+  heroTitle: "遠隔念力気功",
+  heroIntro: "",
   downloads: [
     {
       label: "申込書ダウンロードページ",

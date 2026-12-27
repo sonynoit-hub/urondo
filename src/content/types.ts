@@ -44,6 +44,7 @@ export type LocationItem = {
   name: string;
   subtitle?: string;
   address: string;
+  station?: string;
   access?: string[];
   image?: string;
   alt?: string;

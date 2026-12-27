@@ -15,22 +15,20 @@ export const mainNav: NavItem[] = [
     href: "/about",
     children: [
       { label: "梁気功とは", href: "/about" },
-      { label: "通院施術", href: "/treatments/in-person" },
+      { label: "通院念力気功", href: "/treatments/in-person" },
       { label: "遠隔念力気功", href: "/treatments/remote" },
-      { label: "個別指導", href: "/treatments/private-instruction" },
-      { label: "特別遠隔施術", href: "/treatments/special-remote" }
+      { label: "個別指導", href: "/treatments/private-instruction" }
     ]
   },
   {
     label: "健康気功教室",
     href: "/classes",
     children: [
-      { label: "講師紹介と講座内容", href: "/classes" },
+      { label: "教室と講師紹介", href: "/classes" },
       { label: "新中野教室", href: "/classes/shin-nakano" },
       { label: "銀座教室", href: "/classes/ginza" },
-      { label: "北千住上級者向け特別師範教室", href: "/classes/kitasenju-advanced" },
-      { label: "通信教育コース", href: "/classes/correspondence" },
-      { label: "特別講座", href: "/classes/special-lectures" }
+      { label: "北千住教室", href: "/classes/kitasenju-advanced" },
+      { label: "通信教育コース", href: "/classes/correspondence" }
     ]
   },
   { label: "関連販売物", href: "/related-products" },

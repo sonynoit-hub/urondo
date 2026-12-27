@@ -1,132 +1,231 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 import PageHero from "../../components/PageHero.astro";
+import VenueIntro from "../../components/VenueIntro.astro";
 import page from "../../content/classes-shin-nakano";
-
-const [
-  introSection,
-  syllabusSection,
-  scheduleSection,
-  teacherSection,
-  feeSection,
-  venueSection,
-  applicationSection
-] = page.sections ?? [];
-
-const infoRows = [feeSection, venueSection, applicationSection].filter(Boolean);
 ---
 
 <MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
+  <PageHero title={page.title} subtitle={page.heroIntro} />
 
-  {introSection && (
-    <section class="content-section class-detail-section classroom-overview-section">
-      <div class="container classroom-overview-grid">
-        <figure class="classroom-overview-image">
-          <img
-            src="/images/source-extracted/access/shin-nakano.jpeg"
-            alt="赤い床と掛け軸が並ぶ新中野教室の内観"
-            width="588"
-            height="441"
-            loading="eager"
-          />
-          <figcaption class="classroom-overview-image-title">新中野教室</figcaption>
-        </figure>
+  <div class="container courses">
+    <VenueIntro
+      overview={page.overview}
+      src="/images/source-extracted/access/shin-nakano.jpeg"
+      alt="赤い床と掛け軸が並ぶ新中野教室の内観"
+    />
 
-        <article class="class-detail-overview-card classroom-overview-copy">
-          <div class="class-detail-prose">
-            {introSection.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-          </div>
-        </article>
-      </div>
-    </section>
-  )}
+    <nav id="class-list" aria-label="クラスを選ぶ">
+      {page.courses.map((course) => (
+        <a class="summary" href={`#${course.id}`} data-course={course.id}>
+          <strong>{course.title}</strong>
+          <span class="times">
+            {course.schedule.map(({ day, time }) => (
+              <span>{day} <b>{time}</b></span>
+            ))}
+          </span>
+          <span>{course.teacher}</span>
+          <span>{course.annual}{course.feeUnit && <small>{course.feeUnit}</small>}</span>
+          <span class="jump">講座の詳細を見る <span aria-hidden="true">↓</span></span>
+        </a>
+      ))}
+    </nav>
 
-  {syllabusSection && (
-    <section class="content-section class-detail-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading class-detail-heading">
-          <h2>{syllabusSection.title}</h2>
-        </div>
-
-        <div class="class-detail-syllabus-card">
-          {syllabusSection.groups?.length ? (
-            <div class="class-detail-syllabus-groups">
-              {syllabusSection.groups.map((group) => (
-                <section class="class-detail-syllabus-group">
-                  <h3>{group.title}</h3>
-                  <ul class="class-detail-syllabus-list">
-                    {group.bullets.map((bullet) => (
-                      <li>{bullet}</li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          ) : (
-            <ul class="class-detail-syllabus-list">
-              {syllabusSection.bullets?.map((bullet) => (
-                <li>{bullet}</li>
-              ))}
-            </ul>
-          )}
-
-          {syllabusSection.paragraphs?.[0] && (
-            <div class="class-detail-syllabus-note">
-              <p>{syllabusSection.paragraphs[0]}</p>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {infoRows.length > 0 && (
-    <section class="content-section class-detail-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading class-detail-heading">
-          <h2>開催概要</h2>
-        </div>
-
-        <div class="classroom-mini-grid classroom-mini-grid-shin-nakano">
-          <article class="classroom-mini-card classroom-mini-card-saturday">
-            <h3>土曜日クラス</h3>
-            <div class="class-detail-prose">
-              {scheduleSection?.paragraphs?.[0] && <p>{scheduleSection.paragraphs[0]}</p>}
-              {scheduleSection?.paragraphs?.[2] && (
-                <div class="classroom-mini-note">
-                  <p>{scheduleSection.paragraphs[2]}</p>
-                </div>
-              )}
-            </div>
-
-            <div class="classroom-mini-split">
-              <h3>講師</h3>
-              <div class="class-detail-prose">
-                {teacherSection?.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-              </div>
-            </div>
-          </article>
-
-          <article class="classroom-mini-card classroom-mini-card-weekdays">
-            <h3>水曜・金曜クラス</h3>
-            <div class="class-detail-prose">
-              {scheduleSection?.paragraphs?.[1] && <p>{scheduleSection.paragraphs[1]}</p>}
-            </div>
-          </article>
-        </div>
-
+    {page.courses.map((course) => (
+      <section data-course={course.id} aria-labelledby={course.id}>
         <div class="class-detail-info-panel">
-          {infoRows.map((section) => (
-            <article class="class-detail-info-row">
-              {section?.title && <h3>{section.title}</h3>}
-              <div class="class-detail-prose">
-                {section?.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-              </div>
-            </article>
-          ))}
+          <h2 id={course.id} tabindex="-1">{course.title}</h2>
+          <div class="class-detail-info-row">
+            <h3>講座内容</h3>
+            <div class="class-detail-prose">
+              {course.subjects.map(({ title, items }) => (
+                <div>
+                  <h4>{title}</h4>
+                  {items.length > 0 && <ul>{items.map((item) => <li>{item}</li>)}</ul>}
+                </div>
+              ))}
+              <p>{course.description}</p>
+            </div>
+          </div>
+
+          <div class="class-detail-info-row">
+            <h3>開講時間</h3>
+            <div class="class-detail-prose">
+              {course.schedule.map(({ day, time, frequency }) => (
+                <div class="schedule">
+                  <h4>{day} <span>{time}</span></h4>
+                  <p>{frequency}</p>
+                  <p>{course.enrollment}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="class-detail-info-row">
+            <h3>講師</h3>
+            <div class="class-detail-prose">
+              <p><strong>{course.teacher}</strong></p>
+              {course.qualification && <p>{course.qualification}</p>}
+            </div>
+          </div>
+
+          <div class="class-detail-info-row">
+            <h3>受講料{course.feeUnit && <small>{course.feeUnit}</small>}</h3>
+            <div class="class-detail-prose">
+              <p><strong>{course.annual}</strong><br />{course.installment}</p>
+              <p>{course.trial}</p>
+              {course.feeNote && <p>{course.feeNote}</p>}
+              <p>{course.payment}<br />{page.bank}</p>
+            </div>
+          </div>
+
+          <div class="class-detail-info-row">
+            <h3>会場</h3>
+            <div class="class-detail-prose">
+              <p>{course.venue}<br />{page.postalCode}<br />{course.address}</p>
+            </div>
+          </div>
+
+          <div class="class-detail-info-row">
+            <h3>修了証</h3>
+            <div class="class-detail-prose"><p>{page.certificate}</p></div>
+          </div>
+
+          <div class="class-detail-info-row">
+            <h3>申込方法</h3>
+            <div class="class-detail-prose">
+              <p>メールまたは<a href="/contact">お問い合わせフォーム</a>よりお申し込みください。</p>
+              <p>メール：<a href={`mailto:${page.email}`}>{page.email}</a></p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-  )}
+        <a class="back" href="#class-list">クラス一覧に戻る <span aria-hidden="true">↑</span></a>
+      </section>
+    ))}
+  </div>
 </MainLayout>
+
+<style>
+  .courses {
+    display: grid;
+    gap: 2rem;
+    padding-top: 1.5rem;
+  }
+
+  [data-course] {
+    --course-color: var(--accent);
+    --tint: #edf5f1;
+  }
+
+  [data-course="saturday"] {
+    --course-color: var(--gold-text);
+    --tint: #fbf3e4;
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .summary {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--course-color);
+    border-radius: 16px;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto auto;
+    gap: 0.5rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .summary:hover, .summary:focus-visible {
+    border-color: var(--course-color);
+    background: var(--tint);
+  }
+
+  .summary strong, h4 {
+    color: var(--course-color);
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .summary strong {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+  }
+
+  .times > span {
+    display: block;
+  }
+
+  b, h4 span {
+    display: inline-block;
+  }
+
+  .jump, .class-detail-info-panel h2 {
+    background: var(--course-color);
+    color: white;
+    font-weight: 700;
+  }
+
+  .jump {
+    border-radius: 9px;
+    text-align: center;
+    padding: 0.55rem;
+    margin-top: 0.4rem;
+  }
+
+  .class-detail-info-panel h2 {
+    margin: 0;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    padding: 1rem 1.4rem;
+  }
+
+  .class-detail-info-row h3 {
+    color: var(--course-color);
+    font-size: 1.1rem;
+    letter-spacing: normal;
+  }
+
+  small {
+    font-size: var(--label-size);
+    display: inline-block;
+  }
+
+  ul {
+    margin: 0.5rem 0;
+    padding-left: 1.35rem;
+  }
+
+  .schedule {
+    background: var(--tint);
+    border-left: 4px solid var(--course-color);
+    padding: 0.8rem 1rem;
+  }
+
+  section a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .back {
+    display: inline-block;
+    padding-block: 0.65rem;
+  }
+
+  @media (max-width: 880px) {
+    nav, .class-detail-info-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .class-detail-info-row {
+      padding: 1rem;
+    }
+
+    .summary strong {
+      text-wrap: balance;
+    }
+  }
+</style>

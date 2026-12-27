@@ -1,44 +1,26 @@
 ---
-const referenceImages = [
-  {
-    src: "/images/source-extracted/classes-kitasenju-advanced/classes-kitasenju-advanced-02.jpeg",
-    alt: "太陽神功の練功方法と効果に関する資料",
-    title: "太陽神功"
-  },
-  {
-    src: "/images/source-extracted/classes-kitasenju-advanced/classes-kitasenju-advanced-03.jpeg",
-    alt: "天師動玄陰寒氷掌の練功方法と効果に関する資料",
-    title: "天師動玄陰寒氷掌"
-  },
-  {
-    src: "/images/source-extracted/classes-kitasenju-advanced/classes-kitasenju-advanced-04.jpeg",
-    alt: "基深密抽火定霊熱秘法の練功方法と効果に関する資料",
-    title: "基深密抽火定霊熱秘法"
-  },
-  {
-    src: "/images/source-extracted/classes-kitasenju-advanced/classes-kitasenju-advanced-05.jpeg",
-    alt: "禅の拳鎮魔法の練功方法と効果に関する資料",
-    title: "禅の拳鎮魔法"
-  },
-  {
-    src: "/images/source-extracted/classes-kitasenju-advanced/classes-kitasenju-advanced-06.jpeg",
-    alt: "仙道無上神霄九龍五雷法の練功方法と効果に関する資料",
-    title: "仙道無上神霄九龍五雷法"
-  },
-  {
-    src: "/images/source-extracted/classes-kitasenju-advanced/classes-kitasenju-advanced-07.jpeg",
-    alt: "二十八宿運命自控法の練功方法と効果に関する資料",
-    title: "二十八宿運命自控法"
-  }
-];
+import { referenceTitles } from "../content/classes-kitasenju-advanced";
+
+interface Props {
+  images?: { src: string; title?: string; alt: string; width?: number; height?: number }[];
+}
+
+const defaultImages = referenceTitles.slice(0, 6).map((title, index) => ({
+  src: `/images/source-extracted/classes-kitasenju-advanced/classes-kitasenju-advanced-0${index + 2}.jpeg`,
+  alt: `${title}の練功方法と効果に関する資料`,
+  title
+}));
+const { images: referenceImages = defaultImages } = Astro.props;
 const referenceImagesJson = JSON.stringify(referenceImages);
 ---
 
 <section class="classes-reference-gallery" aria-labelledby="classes-reference-title">
-  <div class="home-section-heading narrow-heading class-detail-heading">
-    <h2 id="classes-reference-title">講座内容</h2>
-    <p class="section-lead classes-reference-lead">梁蔭全先生が『仙道気功養生法』および『心と体大元気365日の人体改造企画』をベースに、受講者の状況を確認しながら選定いたします。</p>
-  </div>
+  <slot>
+    <div class="home-section-heading narrow-heading class-detail-heading">
+      <h2 id="classes-reference-title">講座内容</h2>
+      <p class="section-lead classes-reference-lead">梁蔭全先生が『仙道気功養生法』および『心と体大元気365日の人体改造企画』をベースに、受講者の状況を確認しながら選定いたします。</p>
+    </div>
+  </slot>
 
   <div class="class-detail-poster-grid class-detail-poster-grid-kitasenju">
     {referenceImages.map((image, index) => (
@@ -47,17 +29,17 @@ const referenceImagesJson = JSON.stringify(referenceImages);
           class="class-detail-poster-trigger"
           type="button"
           data-poster-index={index}
-          aria-label={`${image.title}を拡大表示`}
+          aria-label={`${image.title ?? image.alt}を拡大表示`}
         >
           <img
             src={image.src}
             alt={image.alt}
-            width="605"
-            height="841"
+            width={image.width ?? 605}
+            height={image.height ?? 841}
             loading="lazy"
           />
         </button>
-        <figcaption>{image.title}</figcaption>
+        {image.title && <figcaption>{image.title}</figcaption>}
       </figure>
     ))}
   </div>
@@ -109,7 +91,8 @@ const referenceImagesJson = JSON.stringify(referenceImages);
     const item = viewerImages[currentIndex];
     imageEl.setAttribute("src", item.src);
     imageEl.setAttribute("alt", item.alt);
-    titleEl.textContent = item.title;
+    titleEl.hidden = !item.title;
+    titleEl.textContent = item.title ?? "";
     countEl.textContent = `${currentIndex + 1} / ${viewerImages.length}`;
   };
 

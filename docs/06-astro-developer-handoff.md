@@ -8,8 +8,7 @@
 ├── /treatments
 │   ├── /treatments/in-person
 │   ├── /treatments/remote
-│   ├── /treatments/private-instruction
-│   └── /treatments/special-remote
+│   └── /treatments/private-instruction
 ├── /classes
 │   ├── /classes/shin-nakano
 │   ├── /classes/ginza
@@ -35,7 +34,6 @@ treatments.ts
 treatments-in-person.ts
 treatments-remote.ts
 treatments-private-instruction.ts
-treatments-special-remote.ts
 classes.ts
 classes-shin-nakano.ts
 classes-ginza.ts

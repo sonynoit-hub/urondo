@@ -9,7 +9,8 @@ const { philosophy } = page;
 const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   const [label, value] = item.split("：");
   const href = label === "TEL" ? `tel:${value}` : label === "MAIL" ? `mailto:${value}` : undefined;
-  return { label, value, href };
+  const [firstLine, ...address] = label === "会社所在地" ? value.split(" ") : [value];
+  return { label, value: firstLine, href, address: address.join(" ") };
 });
 ---
 
@@ -20,7 +21,6 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
       <h1 id="top-message">
         {page.heroLines.map((line) => <span>{line}</span>)}
       </h1>
-      <p class="lead">{page.heroIntro.split(/(?<=、)/).map((phrase) => <span>{phrase}</span>)}</p>
       <nav class="choices" aria-label="事業を選ぶ">
         {page.programs.map((program) => (
           <a class="action" href={program.href}>{program.title}</a>
@@ -40,20 +40,6 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     </section>
   )}
 
-  <section class="container band" aria-labelledby="program-title">
-    <h2 class="heading" id="program-title">事業内容</h2>
-    <p class="intro">{page.programIntro}</p>
-    <div class="programs">
-      {page.programs.map((program) => (
-        <article>
-          <h3>{program.title}</h3>
-          {program.paragraphs.map((text) => <p>{text}</p>)}
-          <a class="more" href={program.href}>{program.title}の詳細はこちら</a>
-        </article>
-      ))}
-    </div>
-  </section>
-
   <section class="philosophy" aria-labelledby="philosophy-title">
     <div class="container band split">
       <header>
@@ -72,19 +58,29 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     </div>
   </section>
 
+  <section class="container band" aria-labelledby="program-title">
+    <h2 class="heading" id="program-title">事業内容</h2>
+    <p class="intro">{page.programIntro}</p>
+    <div class="programs">
+      {page.programs.map((program) => (
+        <article>
+          <h3>{program.title}</h3>
+          {program.paragraphs.map((text) => <p>{text}</p>)}
+          <a class="more" href={program.href} aria-label={`${program.title}の詳細はこちら`}>詳細はこちら</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
   <section class="container band split" aria-labelledby="company-overview-title">
     <header>
       <h2 class="heading" id="company-overview-title">{company.heroTitle}</h2>
-      <nav class="contact" aria-label="お問い合わせと所在地">
-        <a class="action" href="/contact">お問い合わせ</a>
-        <a class="more" href="/access">教室へのアクセス</a>
-      </nav>
     </header>
     <dl>
-      {companyRows.map(({ label, value, href }) => (
+      {companyRows.map(({ label, value, href, address }) => (
         <div>
           <dt>{label}</dt>
-          <dd>{href ? <a href={href}>{value}</a> : value}</dd>
+          <dd>{href ? <a href={href}>{value}</a> : value}{address && <><br /><span class="address">{address}</span></>}</dd>
         </div>
       ))}
     </dl>
@@ -156,12 +152,13 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     font-weight: 600;
     color: var(--gold-text);
     letter-spacing: 0.18em;
-    font-size: 1.05rem;
+    font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+    line-height: 1.6;
   }
 
   .signature::before, .signature::after {
     content: "";
-    width: clamp(1.2rem, 5vw, 4rem);
+    width: clamp(1.2rem, 5.5vw, 3.6em);
     height: 1px;
     background: var(--gold);
   }
@@ -175,16 +172,6 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
 
   h1 span, .statement span {
     display: block;
-  }
-
-  .lead {
-    font-size: clamp(1rem, 1.6vw, 1.2rem);
-    letter-spacing: 0.035em;
-    color: #344f45;
-  }
-
-  .lead span {
-    display: inline-block;
   }
 
   .choices {
@@ -231,7 +218,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     flex-shrink: 0;
   }
 
-  a:hover, a:focus-visible, .headline, dd a {
+  a:hover, a:focus-visible, .headline {
     text-decoration: underline;
     text-underline-offset: 0.24em;
   }
@@ -354,18 +341,12 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   }
 
   li::marker {
+    content: "― ";
     color: var(--gold-text);
   }
 
   li + li, p + p {
     margin-top: 0.8rem;
-  }
-
-  .contact {
-    display: grid;
-    justify-items: start;
-    gap: 0.65rem;
-    margin-top: 1.6rem;
   }
 
   dl div {
@@ -377,11 +358,20 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
 
   dl {
     border-bottom: 1px solid var(--rule);
-  }
-
-  dt, dd a {
     color: var(--accent);
     font-weight: 700;
+  }
+
+  dd {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 22rem) {
+    .address {
+      font-size: clamp(0.9rem, 4.7cqi, 1rem);
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
   }
 
   @media (max-width: 900px) {
@@ -428,12 +418,8 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     }
 
     .signature {
-      font-size: 1rem;
+      gap: 0.7rem;
       letter-spacing: 0.08em;
-    }
-
-    .lead {
-      letter-spacing: 0;
     }
 
     .choices {

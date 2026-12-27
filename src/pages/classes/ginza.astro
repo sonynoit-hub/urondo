@@ -1,137 +1,292 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 import PageHero from "../../components/PageHero.astro";
+import VenueIntro from "../../components/VenueIntro.astro";
 import page from "../../content/classes-ginza";
 
-const [
-  introSection,
-  syllabusSection,
-  thursdaySection,
-  fridaySection,
-  feeSection,
-  venueSection,
-  certificateSection,
-  applicationSection
-] = page.sections ?? [];
-
-const scheduleCards = [
-  thursdaySection && { label: "木曜日クラス", section: thursdaySection },
-  fridaySection && { label: "金曜日クラス", section: fridaySection }
-].filter(Boolean);
-
-const sharedInfoRows = [feeSection, venueSection, certificateSection, applicationSection].filter(Boolean);
+const { monday, fees, syllabus } = page;
+const groups = [
+  { id: "monday", price: monday, label: "月曜日クラス", prefix: "monday-" },
+  { id: "thursday-friday", price: fees, label: "木曜日・金曜日クラス共通", prefix: "" }
+];
 ---
 
 <MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
+  <PageHero title={page.title} subtitle={page.heroIntro} />
 
-  {introSection && (
-    <section class="content-section class-detail-section classroom-overview-section">
-      <div class="container classroom-overview-grid">
-        <figure class="classroom-overview-image">
-          <img
-            src="/images/source-extracted/classes-overview/classes-overview-02.jpeg"
-            alt="赤い座布団と仏像が並ぶ銀座教室の内観"
-            width="836"
-            height="469"
-            loading="eager"
-          />
-          <figcaption class="classroom-overview-image-title">銀座教室</figcaption>
-        </figure>
+  <div class="container ginza">
+    <VenueIntro
+      overview={page.overview}
+      src="/images/source-extracted/classes-overview/classes-overview-02.jpeg"
+      alt="赤い座布団と仏像が並ぶ銀座教室の内観"
+    />
 
-        <article class="class-detail-overview-card classroom-overview-copy">
-          <div class="class-detail-prose">
-            {introSection.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-          </div>
-        </article>
-      </div>
-    </section>
-  )}
+    <nav id="class-list" aria-label="クラスを選ぶ">
+      <a href="#monday">{monday.title}</a>
+      {page.classes.map((course) => <a href={`#${course.id}`}>銀座{course.title}</a>)}
+    </nav>
 
-  {syllabusSection && (
-    <section class="content-section class-detail-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading class-detail-heading">
-          <h2>{syllabusSection.title}</h2>
-        </div>
-
-        <div class="class-detail-syllabus-card">
-          {syllabusSection.groups?.length ? (
-            <div class="class-detail-syllabus-groups">
-              {syllabusSection.groups.map((group) => (
-                <section class="class-detail-syllabus-group">
-                  <h3>{group.title}</h3>
-                  <ul class="class-detail-syllabus-list">
-                    {group.bullets.map((bullet) => (
-                      <li>{bullet}</li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
+    {groups.map(({ id, price, label, prefix }) => {
+      const isMonday = id === "monday";
+      return (
+        <section class="group" aria-labelledby={id}>
+          {isMonday ? (
+            <>
+              <section class="course monday" aria-labelledby="monday">
+                <h2 id="monday" tabindex="-1">{monday.title}</h2>
+                <div class="classes">
+                  <div class="schedule">
+                    <h3>開講時間</h3>
+                    <p><strong>{monday.day} <span>{monday.time}</span></strong></p>
+                    <p>{monday.frequency}</p>
+                    <p class="enrollment">{page.enrollment}</p>
+                  </div>
+                  <div>
+                    <h3>講師</h3>
+                    <p><strong>{monday.teacher}</strong></p>
+                  </div>
+                </div>
+              </section>
+            </>
           ) : (
-            <ul class="class-detail-syllabus-list">
-              {syllabusSection.bullets?.map((bullet) => (
-                <li>{bullet}</li>
-              ))}
-            </ul>
+            <>
+              <h2 id="thursday-friday">銀座木曜日・金曜日クラス</h2>
+              <div class="classes">
+                {page.classes.map((course) => (
+                  <section class="course" aria-labelledby={course.id}>
+                    <h2 id={course.id} tabindex="-1">{course.title}</h2>
+                    <div class="schedule">
+                      <h3>開講時間</h3>
+                      <p><strong>{course.day}<span>{course.time}</span></strong></p>
+                      <p>{course.frequency}</p>
+                      <p class="enrollment">{page.enrollment}</p>
+                    </div>
+                    <div>
+                      <h3>講師</h3>
+                      <p>
+                        {course.teachers.map((teacher, i) => (
+                          <strong>{i > 0 && "・"}{teacher}</strong>
+                        ))}
+                      </p>
+                      <p>{page.qualification}</p>
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </>
           )}
 
-          {syllabusSection.paragraphs?.[0] && (
+          <nav aria-label={`${label}のご案内`}>
+            <a href={`#${prefix}syllabus`}>講座内容</a>
+            <a href={`#${prefix}fees`}>受講料</a>
+            <a href={`#${prefix}apply`}>申込方法</a>
+          </nav>
+
+          <section class="class-detail-syllabus-card" aria-labelledby={`${prefix}syllabus`}>
+            <h2 id={`${prefix}syllabus`} tabindex="-1">講座内容</h2>
+            {isMonday ? <h3>{monday.subject}</h3> : (
+              <div class="subjects">
+                {syllabus.subjects.map((subject) => (
+                  <div>
+                    <h3>{subject.title}</h3>
+                    <ul>{subject.items.map((item) => <li>{item}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            )}
             <div class="class-detail-syllabus-note">
-              <p>{syllabusSection.paragraphs[0]}</p>
+              <p>{isMonday ? monday.description : syllabus.description}</p>
             </div>
-          )}
-        </div>
-      </div>
-    </section>
-  )}
+          </section>
 
-  {scheduleCards.length > 0 && (
-    <section class="content-section class-detail-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading class-detail-heading">
-          <h2>木曜日・金曜日クラス</h2>
-          <p class="section-lead">銀座教室は曜日ごとに時間帯と担当講師が異なります。ご都合に合わせてお選びください。</p>
-        </div>
-
-        <div class="classroom-mini-grid">
-          {scheduleCards.map((item) => (
-            <article class="classroom-mini-card">
-              <h3>{item?.label}</h3>
+          <section class="class-detail-info-panel" aria-label={`${label}の受講案内`}>
+            <div class="class-detail-info-row">
+              <h3 id={`${prefix}fees`} tabindex="-1">受講料{!isMonday && <small>（1クラスあたり）</small>}</h3>
               <div class="class-detail-prose">
-                {item?.section?.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+                <p><strong>{price.annual}</strong><br />{price.installment}</p>
+                <p>{fees.trial}</p>
+                {!isMonday && <p>{fees.note}</p>}
+                <p>{fees.payment}<br />{fees.bank}</p>
               </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {sharedInfoRows.length > 0 && (
-    <section class="content-section class-detail-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading class-detail-heading">
-          <h2>開催概要</h2>
-        </div>
-
-        <div class="class-detail-info-panel">
-          {sharedInfoRows.map((section) => (
-            <article class="class-detail-info-row">
-              {section?.title && <h3>{section.title}</h3>}
+            </div>
+            <div class="class-detail-info-row">
+              <h3>会場</h3>
               <div class="class-detail-prose">
-                {section?.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-                {section?.bullets && (
-                  <ul class="class-detail-line-list">
-                    {section.bullets.map((bullet) => <li>{bullet}</li>)}
-                  </ul>
-                )}
+                <p>{page.venue}<br />{page.postalCode}<br />{page.address}</p>
               </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+            </div>
+            <div class="class-detail-info-row">
+              <h3>修了証</h3>
+              <div class="class-detail-prose"><p>{page.certificate}</p></div>
+            </div>
+            <div class="class-detail-info-row">
+              <h3 id={`${prefix}apply`} tabindex="-1">申込方法</h3>
+              <div class="class-detail-prose">
+                <p>メールまたは<a href="/contact">お問い合わせフォーム</a>よりお申し込みください。</p>
+                <p>メール：<a href={`mailto:${page.email}`}>{page.email}</a></p>
+              </div>
+            </div>
+          </section>
+          <a class="back" href="#class-list">クラス一覧に戻る ↑</a>
+        </section>
+      );
+    })}
+  </div>
 </MainLayout>
+
+<style>
+  .ginza, .group {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .ginza {
+    padding-top: 1.5rem;
+  }
+
+  .classes, .subjects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .course {
+    --tone: var(--accent);
+    --tint: #edf5f1;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .monday {
+    --tone: #294d65;
+    --tint: #eef4f8;
+  }
+
+  .monday > .classes {
+    padding: 0;
+    gap: 0;
+  }
+
+  .monday .classes > div {
+    padding: 1.1rem 1.25rem;
+  }
+
+  .course + .course {
+    --tone: var(--gold-text);
+    --tint: #fbf3e4;
+  }
+
+  h2, h3, p {
+    margin: 0;
+  }
+
+  .course h2 {
+    color: white;
+    background: var(--tone);
+    font-size: 1.4rem;
+    padding: 0.8rem 1.25rem;
+  }
+
+  .course > div {
+    padding: 1.1rem 1.25rem;
+  }
+
+  .schedule {
+    background: var(--tint);
+  }
+
+  .course h3, .class-detail-syllabus-card h3, .class-detail-info-row h3 {
+    color: var(--tone, var(--accent));
+    font-size: 1.1rem;
+    letter-spacing: normal;
+  }
+
+  .course p {
+    margin-top: 0.35rem;
+    text-wrap: pretty;
+  }
+
+  .course .enrollment {
+    word-break: keep-all;
+  }
+
+  .course strong, .schedule span, small {
+    display: inline-block;
+  }
+
+  .schedule span {
+    margin-left: 0.45em;
+  }
+
+  small {
+    font-size: var(--label-size);
+  }
+
+  nav {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  nav a {
+    flex: 1 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.6rem;
+  }
+
+  nav a:hover, nav a:focus-visible {
+    background: var(--accent);
+    color: white;
+  }
+
+  nav a::after {
+    content: " ↓";
+  }
+
+  ul {
+    padding-left: 1.25rem;
+    margin: 0.75rem 0 0;
+  }
+
+  .back {
+    justify-self: start;
+    padding-block: 0.5rem;
+  }
+
+  @media (max-width: 880px) {
+    .classes, .subjects, .class-detail-info-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .course > div, .monday .classes > div, .class-detail-info-row, .class-detail-syllabus-card {
+      padding: 1rem;
+    }
+
+    nav {
+      gap: 0.4rem;
+    }
+
+    nav a {
+      padding-inline: 0.25rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #class-list a {
+      flex-basis: 100%;
+    }
+  }
+</style>

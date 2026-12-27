@@ -37,7 +37,6 @@ demo-website/
 │   │   ├── treatments-in-person.ts
 │   │   ├── treatments-remote.ts
 │   │   ├── treatments-private-instruction.ts
-│   │   ├── treatments-special-remote.ts
 │   │   ├── classes.ts
 │   │   ├── classes-shin-nakano.ts
 │   │   ├── classes-ginza.ts
@@ -62,8 +61,7 @@ demo-website/
 │   │   │   ├── index.astro
 │   │   │   ├── in-person.astro
 │   │   │   ├── remote.astro
-│   │   │   ├── private-instruction.astro
-│   │   │   └── special-remote.astro
+│   │   │   └── private-instruction.astro
 │   │   ├── classes/
 │   │   │   ├── index.astro
 │   │   │   ├── shin-nakano.astro
