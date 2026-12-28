@@ -10,7 +10,9 @@
   --accent-deep: #462d58;
   --accent-soft: #efdfef;
   --gold: #b88255;
-  --gold-text: #85492f;
+  --gold-text: #805900;
+  --gold-light: #ffe29a;
+  --heading-color: var(--gold-text);
   --accent-rgb: 112, 75, 131;
   --deep-rgb: 70, 45, 88;
   --gold-rgb: 184, 130, 85;
@@ -26,25 +28,10 @@
   overflow-wrap: anywhere;
 }
 
-:root[data-theme="products"] {
-  --bg: #f7f3ea;
-  --surface-alt: #f3ede2;
-  --surface-strong: #214e43;
-  --text: #1c2623;
-  --muted: #384b45;
-  --border: #e1d5c1;
-  --accent: #214e43;
-  --accent-deep: #1c2623;
-  --accent-soft: #e9dfcf;
-  --gold: #aa8652;
-  --gold-text: #72521f;
-  --news-end: rgba(45, 91, 78, 0.96);
-  --news-ink: #173e34;
-  --accent-rgb: 33, 78, 67;
-  --deep-rgb: 36, 65, 58;
-  --gold-rgb: 170, 134, 82;
-  --header-bg: rgba(247, 243, 234, 0.94);
-  --page-bg: radial-gradient(circle at top, #fdfbf7 0%, var(--bg) 55%, #efe6d8 100%);
+/* Keep section headings consistent across pages. Dark panels switch to pale gold. */
+:root[data-theme="wisteria"] main.page-shell :is(h1, h2, h3, legend):not(:where(.talisman-section *)),
+:root[data-theme="wisteria"] .class-detail-poster-card figcaption {
+  color: var(--heading-color);
 }
 
 button, input, select, textarea {
@@ -2118,7 +2105,7 @@ img {
 .treatments-overview-card:hover h2,
 .treatments-overview-card:focus-within h2,
 .treatments-overview-card.is-current h2 {
-  color: #f8f3ea;
+  --heading-color: var(--gold-light);
 }
 
 .in-person-lead-flow {
@@ -3516,7 +3503,7 @@ img {
 }
 
 .correspondence-course-section h4 {
-  color: var(--gold-text);
+  color: var(--accent);
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.1em;

@@ -224,6 +224,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   }
 
   .updates {
+    --heading-color: var(--gold-light);
     background: var(--accent-deep);
     color: white;
   }
@@ -244,7 +245,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   }
 
   .bulletin span {
-    color: #f4e3ba;
+    color: #f5edf9;
     font-variant-numeric: tabular-nums;
   }
 
@@ -300,13 +301,8 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     align-items: flex-start;
     gap: 1rem;
     background: var(--surface-alt);
-    border-top: 4px solid var(--accent);
+    border-top: 4px solid var(--gold);
     padding: clamp(1.25rem, 3vw, 2.3rem);
-  }
-
-  article + article {
-    background: #fbf1e9;
-    border-color: var(--gold);
   }
 
   h3 {

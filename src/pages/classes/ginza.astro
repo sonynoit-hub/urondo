@@ -159,11 +159,6 @@ const groups = [
     overflow: hidden;
   }
 
-  .monday {
-    --tone: #294d65;
-    --tint: #eef4f8;
-  }
-
   .monday > .classes {
     padding: 0;
     gap: 0;
@@ -173,17 +168,12 @@ const groups = [
     padding: 1.1rem 1.25rem;
   }
 
-  .course + .course {
-    --tone: var(--gold-text);
-    --tint: #fbf3e4;
-  }
-
   h2, h3, p {
     margin: 0;
   }
 
   .course h2 {
-    color: white;
+    --heading-color: var(--gold-light);
     background: var(--tone);
     font-size: 1.4rem;
     padding: 0.8rem 1.25rem;

@@ -259,49 +259,10 @@ const talismans = [
 </MainLayout>
 
 <style>
-  .products-hero,
   .talisman-section {
     --poster-yellow: #f6df2a;
     --poster-red: #a62c26;
     --poster-ink: #28251f;
-  }
-
-  .products-hero {
-    background:
-      linear-gradient(90deg, rgba(166, 44, 38, 0.08) 1px, transparent 1px),
-      linear-gradient(rgba(166, 44, 38, 0.08) 1px, transparent 1px),
-      var(--poster-yellow);
-    background-size: 32px 32px;
-    border-bottom: 1px solid rgba(88, 66, 18, 0.22);
-    overflow: hidden;
-    padding: clamp(1.8rem, 4vw, 3rem) 0;
-    position: relative;
-  }
-
-  .products-hero::after {
-    background: rgba(255, 250, 205, 0.72);
-    border: 1px solid rgba(166, 44, 38, 0.18);
-    border-radius: 50%;
-    content: "";
-    height: 17rem;
-    position: absolute;
-    right: -4rem;
-    top: -8rem;
-    width: 17rem;
-  }
-
-  .products-hero-inner {
-    position: relative;
-    z-index: 1;
-  }
-
-  .products-hero h1 {
-    color: var(--poster-ink);
-    font-size: clamp(2.25rem, 4.25vw, 3.8rem);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.1;
-    margin: 0;
   }
 
   .product-section {
@@ -366,7 +327,7 @@ const talismans = [
   }
 
   .product-copy h3 {
-    color: #2a2b27;
+    color: var(--gold-text);
     font-size: clamp(1.05rem, 1.5vw, 1.25rem);
     letter-spacing: 0.03em;
     line-height: 1.45;
@@ -382,13 +343,13 @@ const talismans = [
   }
 
   .price-list {
-    border-left: 3px solid #a62c26;
+    border-left: 3px solid var(--gold);
     margin-top: 1rem;
     padding-left: 0.8rem;
   }
 
   .price-list p {
-    color: #a62c26;
+    color: var(--accent);
     font-size: clamp(0.96rem, 1.5vw, 1.12rem);
     font-weight: 700;
     line-height: 1.5;
@@ -412,7 +373,7 @@ const talismans = [
 
   .purchase-banner {
     align-items: center;
-    background: #263e38;
+    background: var(--accent-deep);
     color: #fff;
     display: flex;
     gap: 1.5rem;
@@ -427,7 +388,7 @@ const talismans = [
   }
 
   .purchase-label {
-    color: #f6df2a;
+    color: var(--gold-light);
     font-size: var(--label-size);
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -733,7 +694,7 @@ const talismans = [
 
   .application-card {
     align-items: center;
-    background: #263e38;
+    background: var(--accent-deep);
     color: #fff;
     display: grid;
     gap: 1.5rem 2rem;

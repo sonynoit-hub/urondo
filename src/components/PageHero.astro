@@ -17,6 +17,7 @@ const { title, subtitle, variant = "green" } = Astro.props;
 
 <style>
   .page-hero {
+    --heading-color: var(--gold-light);
     background:
       radial-gradient(circle at 84% 20%, #b8825538, transparent 22rem),
       linear-gradient(135deg, var(--accent-deep), var(--accent));
@@ -50,7 +51,7 @@ const { title, subtitle, variant = "green" } = Astro.props;
   }
 
   .page-hero p {
-    color: #fff;
+    color: #faf2ff;
     font-size: 1rem;
     line-height: 1.8;
     margin: 0.85rem 0 0;
@@ -58,21 +59,18 @@ const { title, subtitle, variant = "green" } = Astro.props;
   }
 
   .page-hero-yellow {
+    --heading-color: var(--gold-text);
     background:
-      linear-gradient(90deg, rgba(166, 44, 38, 0.08) 1px, transparent 1px),
-      linear-gradient(rgba(166, 44, 38, 0.08) 1px, transparent 1px),
-      #f7e59c;
-    background-size: 32px 32px;
-    border-bottom: 1px solid rgba(88, 66, 18, 0.22);
-    color: #28251f;
+      radial-gradient(circle at 84% 20%, #fff9db99, transparent 22rem),
+      linear-gradient(135deg, #fff5d6, #f6d880);
+    color: var(--gold-text);
   }
 
   .page-hero-yellow::after {
-    background: rgba(255, 250, 205, 0.72);
-    border-color: rgba(166, 44, 38, 0.18);
+    border-color: rgba(128, 89, 0, 0.2);
   }
 
   .page-hero-yellow p {
-    color: #403619;
+    color: var(--text);
   }
 </style>
