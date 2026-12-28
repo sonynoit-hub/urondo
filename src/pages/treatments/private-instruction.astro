@@ -3,47 +3,79 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import TreatmentNav from "../../components/TreatmentNav.astro";
 import page from "../../content/treatments-private-instruction";
-
-const [overviewSection] = page.sections ?? [];
-
-const instructionItems = (overviewSection?.bullets ?? []).map((item) => {
-  const separatorIndex = item.indexOf("：");
-  return {
-    label: separatorIndex >= 0 ? item.slice(0, separatorIndex) : "",
-    body: separatorIndex >= 0 ? item.slice(separatorIndex + 1) : item
-  };
-});
-
-const detailRows = [...instructionItems];
-if (page.pricing?.length) {
-  detailRows.splice(Math.max(detailRows.length - 1, 0), 0, ...page.pricing.map((item) => ({
-    label: item.label,
-    body: item.value
-  })));
-}
 ---
 
-<MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
+<MainLayout title={page.title} description={page.heroIntro}>
+  <PageHero title={page.title} subtitle={page.heroIntro} />
 
-  {instructionItems.length > 0 && (
-    <section class="content-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading private-instruction-heading">
-          <h2>ご案内</h2>
-        </div>
-
-        <div class="private-instruction-card">
-          {detailRows.map((item) => (
-            <div class="private-instruction-row">
-              {item.label && <p class="about-bullet-index">{item.label}</p>}
-              <p>{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+  <div class="container content-section">
+    <div class="private-instruction-card">
+      {page.sections.map((section) => (
+        <section class="private-instruction-row">
+          <h2>{section.title}</h2>
+          <div class="details">
+            {section.introduction && <p>{section.introduction}</p>}
+            {section.items && (
+              <ul>{section.items.map((item) => <li>{item}</li>)}</ul>
+            )}
+            {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+            {section.fee && <strong>{section.fee}</strong>}
+            {section.email && (
+              <a href={`mailto:${section.email}`}>
+                <span aria-hidden="true">✉️</span> {section.email}
+              </a>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
 
   <TreatmentNav currentHref="/treatments/private-instruction" />
 </MainLayout>
+
+<style>
+  .private-instruction-row {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+
+  h2, p, ul {
+    margin: 0;
+  }
+
+  h2, strong, a {
+    color: var(--accent);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .details {
+    display: grid;
+    gap: 0.65rem;
+    line-height: 1.9;
+  }
+
+  ul {
+    padding-left: 1.25em;
+    font-weight: 600;
+  }
+
+  li::marker {
+    color: var(--gold-text);
+  }
+
+  a {
+    justify-self: start;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 48rem) {
+    .private-instruction-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+      padding: 1rem;
+    }
+  }
+</style>

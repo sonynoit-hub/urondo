@@ -89,11 +89,11 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
 
 <style>
   .landing {
-    --ink: #143f36;
-    --paper: #fffdf8;
-    --rule: #c9d3c9;
+    --ink: var(--accent-deep);
+    --paper: var(--bg);
+    --rule: #462d5844;
     background: var(--paper);
-    color: #253e37;
+    color: var(--text);
     line-height: 1.85;
   }
 
@@ -112,7 +112,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   }
 
   .welcome {
-    background: #eff4ed;
+    background: var(--surface-alt);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -129,7 +129,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     width: 78vw;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: repeating-radial-gradient(circle closest-side, transparent 0 14px, #356a531f 14.5px 15px, transparent 15.5px 16px);
+    background: repeating-radial-gradient(circle closest-side, transparent 0 14px, #704b831f 14.5px 15px, transparent 15.5px 16px);
     mask-image: radial-gradient(circle closest-side, transparent 46%, black 78%, transparent 100%);
   }
 
@@ -141,7 +141,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   .welcome::after {
     right: -50vw;
     top: -43vw;
-    background: repeating-radial-gradient(circle closest-side, transparent 0 14px, #a479322e 14.5px 15px, transparent 15.5px 16px);
+    background: repeating-radial-gradient(circle closest-side, transparent 0 14px, #b882552e 14.5px 15px, transparent 15.5px 16px);
   }
 
   .signature {
@@ -224,7 +224,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   }
 
   .updates {
-    background: #19493f;
+    background: var(--accent-deep);
     color: white;
   }
 
@@ -240,7 +240,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     font-size: 1.15rem;
     letter-spacing: 0.06em;
     padding-right: 1.6rem;
-    border-right: 1px solid #adc3b7;
+    border-right: 1px solid #d6c3de;
   }
 
   .bulletin span {
@@ -299,13 +299,13 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
-    background: #edf4ee;
+    background: var(--surface-alt);
     border-top: 4px solid var(--accent);
     padding: clamp(1.25rem, 3vw, 2.3rem);
   }
 
   article + article {
-    background: #f8f3e8;
+    background: #fbf1e9;
     border-color: var(--gold);
   }
 
@@ -325,7 +325,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   }
 
   .philosophy {
-    background: #edf3ef;
+    background: #f7eff9;
   }
 
   .statement {
