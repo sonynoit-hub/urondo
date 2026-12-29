@@ -41,7 +41,7 @@ function doPost(e) {
     const phone = String(data["お電話番号"] || "").trim();
     const note = String(data["備考"] || "").trim();
 
-    if (!name || !address || !email || !phone || !note) {
+    if (!name || !email || !phone || !note) {
       return jsonResponse_({ ok: false, error: "missing_fields" });
     }
 
