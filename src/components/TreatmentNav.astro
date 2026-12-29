@@ -8,7 +8,7 @@ interface Props {
 const { currentHref } = Astro.props;
 ---
 
-<section class="content-section treatment-nav-section">
+<section class:list={["content-section", "treatment-nav-section", currentHref !== "/treatments/private-instruction" && "ur-end"]}>
   <div class="container">
     <div class="home-section-heading narrow-heading treatment-nav-heading">
       <h2>施術案内</h2>

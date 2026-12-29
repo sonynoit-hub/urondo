@@ -10,23 +10,17 @@ const items = treatments.cards ?? [];
 ---
 
 <div class="treatments-overview-grid">
-  {items.map((item) => {
-    const isCurrent = item.href === currentHref;
-
-    return (
-      <article class:list={["treatments-overview-card", isCurrent && "is-current"]}>
-        {item.href
-          ? (
-            <a
-              class="treatments-card-title-link"
-              href={item.href}
-              aria-current={isCurrent ? "page" : undefined}
-            >
-              <h2>{item.title}</h2>
-            </a>
-          )
-          : <h2>{item.title}</h2>}
-      </article>
-    );
-  })}
+  {items.map((item) => (
+    <a
+      class:list={[
+        "treatments-card-title-link",
+        "treatments-overview-card",
+        item.href === currentHref && "is-current",
+      ]}
+      href={item.href}
+      aria-current={item.href === currentHref ? "page" : undefined}
+    >
+      {item.title}
+    </a>
+  ))}
 </div>

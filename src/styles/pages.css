@@ -1,0 +1,406 @@
+body {
+  background: linear-gradient(#fffcfa, #fffaf7 36%, #faf4fa);
+}
+
+.interior {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", Meiryo, "Noto Sans CJK JP", sans-serif;
+}
+.page-shell {
+  font-size: 1rem;
+  letter-spacing: normal;
+  line-height: 1.75;
+  color: #462d58;
+}
+.page-shell :is(h2, h3) {
+  font-family: inherit;
+  letter-spacing: normal;
+  color: #805900;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0;
+  display: block;
+}
+.page-shell h2 {
+  font-size: 1.5em;
+}
+.page-shell h3 {
+  font-size: 1.1em;
+}
+
+.page-shell ul {
+  padding-left: 1.5em;
+  margin: 0;
+}
+.page-shell a {
+  color: #704b83;
+  font-weight: 700;
+}
+.page-shell a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.page-shell .container:not(.page-hero-inner) {
+  width: min(83%, 1120px);
+  margin: 0 auto;
+}
+.page-shell :is(.container.ginza, .container.advanced) {
+  display: grid;
+  gap: 2em;
+  padding: 1.25em 0 3.2em;
+}
+.venue-intro,
+.course,
+.class-detail-info-panel,
+.class-detail-syllabus-card,
+.advanced .card,
+.access-location,
+.class-detail-poster-grid button {
+  background: white;
+  border: 1px solid #d6d2d8;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px #462d580a;
+}
+.page-shell .venue-intro {
+  display: grid;
+  grid-template-columns: 36% auto;
+  align-items: center;
+}
+.venue-intro img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.venue-intro > div {
+  padding: 1.2em 2em;
+}
+.venue-intro h2:after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 48px;
+  background: #ae8247;
+  margin: 14px 0;
+}
+.page-shell .ginza nav {
+  display: flex;
+  background: none;
+  position: static;
+  padding: 0;
+  gap: 0.75em;
+  overflow: visible;
+  font: inherit;
+  letter-spacing: normal;
+  box-shadow: none;
+  margin: 0;
+  max-height: none;
+}
+.ginza nav a,
+.ginza .back {
+  background: white;
+  color: #704b83;
+  border: 1px solid;
+  border-radius: 0.5em;
+  text-align: center;
+  flex: 1 0 auto;
+  padding: 0.6em;
+  line-height: 1.75;
+}
+.ginza nav a:after {
+  content: " ↓";
+}
+.ginza nav a:is(:hover, :focus-visible),
+.ginza .back:hover {
+  background: #704b83;
+  color: white;
+  text-decoration: none;
+}
+.page-shell .ginza .group {
+  display: grid;
+  gap: 1.5em;
+}
+.ginza .classes,
+.ginza .subjects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.ginza .group > .classes,
+.ginza .subjects {
+  gap: 1.4em;
+}
+.course h2 {
+  font-size: 1.4em;
+  color: #ffe29a;
+  background: #704b83;
+  padding: 0.57em 0.9em;
+}
+.schedule,
+.instructor {
+  padding: 1.1em 1.25em;
+}
+.schedule {
+  background: #f5edf9;
+}
+.course p {
+  margin-top: 0.35em;
+}
+.page-shell .class-detail-syllabus-card {
+  display: grid;
+  padding: 1.55em 1.65em;
+  gap: 1.1em;
+  border-radius: 24px;
+}
+.subjects ul {
+  margin-top: 0.65em;
+}
+.class-detail-syllabus-note {
+  padding-top: 1em;
+  border-top: 1px solid #e4dbcc;
+  line-height: 1.9;
+  color: #513e5c;
+}
+.ginza .back {
+  justify-self: center;
+  padding-inline: 1.5em;
+}
+.class-detail-info-row {
+  display: grid;
+  grid-template-columns: 21% 1fr;
+  gap: 1.6em;
+  padding: 1.28em 1.39em;
+}
+.class-detail-info-row + .class-detail-info-row {
+  border-top: 1px solid #e0dbd4;
+}
+.class-detail-info-row p + p {
+  margin-top: 0.8em;
+}
+.amount + .amount {
+  border-top: 1px solid #ddd;
+  margin-top: 0.75em;
+  padding-top: 0.8em;
+}
+.amount strong {
+  color: #704b83;
+}
+.materials {
+  text-align: center;
+  margin: 1.3em auto 2.4em;
+}
+.materials p {
+  margin-top: 1em;
+}
+.materials img {
+  width: min(100%, 920px);
+  margin: 1.4em auto;
+  border-radius: 15px;
+}
+.class-detail-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1em;
+}
+.class-detail-poster-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.8em;
+  gap: 0.8em;
+  font-size: 0.94em;
+  color: #805900;
+  font-weight: bold;
+  line-height: 1.45;
+  border-radius: 22px;
+}
+.class-detail-poster-grid img {
+  width: 100%;
+  aspect-ratio: 0.69;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.class-detail-poster-grid button:hover {
+  border-color: #805900;
+}
+.advanced .card {
+  padding: 1.5em;
+}
+.advanced .card p,
+.advanced .card ul {
+  margin-top: 0.8em;
+}
+.locations-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5em;
+  padding: 1.2em 0 4em;
+}
+.access-location > img {
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.access-location > div {
+  margin-inline: 1.35em;
+  padding: 1.12em 0;
+}
+.access-location > div + div {
+  border-top: 1px solid #dcd6d2;
+}
+.location-heading h2 {
+  font-size: 1.75em;
+}
+.location-heading p,
+.location-address strong {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #805900;
+}
+.location-address strong,
+.location-routes h3 {
+  display: block;
+  margin-bottom: 0.55em;
+}
+.location-address a {
+  display: inline-block;
+  margin-top: 1em;
+  font-size: 0.9em;
+  border-bottom: 1px solid;
+  padding-bottom: 0.35em;
+}
+.location-routes li {
+  margin-top: 0.7em;
+}
+.location-routes li::marker {
+  color: #b78b55;
+}
+@media (max-width: 1060px) {
+  .page-shell .container:not(.page-hero-inner) {
+    width: 91%;
+  }
+  .locations-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .class-detail-poster-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .page-shell :is(.container.ginza, .container.advanced) {
+    gap: 1.5em;
+    padding-top: 1em;
+  }
+  .page-shell .venue-intro,
+  .ginza .classes,
+  .ginza .subjects,
+  .class-detail-info-row,
+  .locations-list {
+    grid-template-columns: 1fr;
+  }
+  .venue-intro img {
+    aspect-ratio: 2.1;
+  }
+  .venue-intro > div {
+    padding: 1em;
+  }
+  .venue-intro h2,
+  .materials h2,
+  .location-heading h2 {
+    font-size: 1.23em;
+  }
+  .venue-intro h2 span {
+    display: block;
+    font-size: 0;
+    margin-top: 12px;
+  }
+  .ginza nav#class-list {
+    flex-direction: column;
+    gap: 0.4em;
+  }
+  .page-shell .ginza .group nav {
+    gap: 0.4em;
+  }
+  .ginza nav a {
+    padding: 0.6em 0.15em;
+  }
+  .schedule,
+  .instructor,
+  .page-shell .class-detail-syllabus-card,
+  .class-detail-info-row,
+  .advanced .card {
+    padding: 1em;
+  }
+  .class-detail-info-row,
+  .page-shell .class-detail-syllabus-card {
+    gap: 0.65em;
+  }
+  .page-shell .class-detail-syllabus-card {
+    border-radius: 20px;
+  }
+  .class-detail-syllabus-card h3 {
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+  .class-detail-poster-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65em;
+  }
+  .class-detail-poster-grid button {
+    padding: 0.5em;
+    border-radius: 14px;
+    font-size: 0.8356rem;
+  }
+  .materials img {
+    margin: 1em auto;
+  }
+  .materials p {
+    line-height: 1.9;
+  }
+}
+@media (max-width: 390px) {
+  .ginza nav a {
+    font-size: 0.8356rem;
+  }
+  .page-shell {
+    font-size: 0.9156rem;
+  }
+}
+
+.page-shell .ginza .group nav a {
+  width: auto;
+  min-width: 0;
+  font-size: clamp(0.7467rem, 3.95vw, 0.8889rem);
+}
+.page-shell .ginza nav#class-list {
+  align-items: stretch;
+}
+.class-detail-poster-grid button {
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+.class-detail-poster-grid img,
+.materials img {
+  height: auto;
+}
+.location-routes li {
+  white-space: pre-line;
+}
+
+.access-location p {
+  margin-bottom: 1em;
+}
+.access-location p:last-of-type {
+  margin-bottom: 28px;
+}
+.access-location a.map-link {
+  margin-top: 0;
+}
+.prose-block > * + * {
+  margin-top: 1em;
+}
+.company-history-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1em;
+}

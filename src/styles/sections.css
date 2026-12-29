@@ -1,0 +1,722 @@
+/* Additional page layouts */
+.addition {
+  padding-bottom: clamp(40px, 5vw, 80px);
+  overflow-wrap: anywhere;
+}
+.addition :is(.container:not(.page-hero-inner), .contact-cta-form) {
+  margin-top: clamp(22px, 2.4vw, 40px) !important;
+}
+.addition
+  :is(
+    .courses,
+    .correspondence,
+    .class-course-stack,
+    .class-course-card,
+    .correspondence-course-sections,
+    .correspondence-course-section,
+    .class-detail-prose,
+    .private-instruction-row .details
+  ) {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.9em;
+}
+.addition article {
+  align-items: stretch;
+}
+.addition :is(.class-course-card, .correspondence-course-sections) {
+  gap: 1.5em;
+}
+.addition :is(.class-detail-prose, .correspondence-course-section, .private-instruction-row .details) {
+  gap: 0.6em;
+}
+.addition article p,
+.addition .class-detail-info-row p + p {
+  margin: 0;
+}
+.addition :is(h4, h5) {
+  font-size: 1.08em;
+  margin: 0;
+  line-height: 1.65;
+}
+.addition h5 {
+  font-size: 1em;
+  margin-top: 0.45em;
+}
+.addition
+  :is(
+    .card,
+    .class-course-card,
+    .correspondence-summary-panel,
+    .private-instruction-card,
+    .company-overview-card,
+    .summary,
+    .product-card,
+    .talisman-intro,
+    .talisman-grid,
+    .news-page-card
+  ) {
+  background: #fff;
+  border: 1px solid #dfd7d1;
+  border-radius: 18px;
+  box-shadow: 0 5px 21px #36213807;
+  overflow: hidden;
+}
+.addition :is(.private-instruction-row, .news-page-row) {
+  display: grid;
+  align-items: baseline;
+  gap: 1.3em;
+  grid-template-columns: 19% 1fr;
+  padding: 1.35em 1.65em;
+}
+.addition :is(.private-instruction-row, .news-page-row) + * {
+  border-top: 1px solid #e6dfe1;
+}
+.private-instruction-row h2 {
+  font-size: 1.12em;
+  font-weight: 700;
+}
+.addition .courses .local-links,
+.addition .product-list,
+.addition .card-grid,
+.addition .treatments-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05em;
+}
+.addition .courses a.summary {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  margin: 0;
+  padding: 1.4em;
+  border-top: 5px solid #704b83;
+  line-height: 1.75;
+  gap: 0.55em;
+  font-weight: 500;
+}
+.addition .courses a.summary:hover {
+  text-decoration: none;
+  background: #fbf5ff !important;
+}
+.addition .summary strong {
+  font-size: 1.36em;
+}
+.addition .summary .times > span {
+  display: block;
+}
+.addition .jump,
+.addition .back,
+.addition .correspondence .local-links a,
+.addition .treatments-overview-card,
+.addition .send-here {
+  text-align: center;
+  border: 1px solid #896299;
+  border-radius: 0.6em;
+  padding: 0.55em 0.85em;
+  font-weight: 700;
+}
+.addition .jump {
+  margin-top: 0.25em;
+}
+.addition .back {
+  display: block;
+  width: fit-content;
+  margin: 1.4em auto 0;
+}
+.addition .class-detail-info-panel > h2 {
+  font-size: 1.36em;
+  padding: 0.67em 1em;
+}
+.addition .schedule {
+  border-radius: 0.65em;
+}
+.addition :is(.correspondence h2, .treatment-nav-heading h2) {
+  margin: 0 0 0.56em;
+}
+.addition .correspondence-summary-panel {
+  overflow-x: auto;
+}
+.correspondence table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+.correspondence :is(td, th) {
+  padding: 1em;
+}
+.correspondence tr + tr {
+  border-top: 1px solid #e5dce3;
+}
+.correspondence .class-detail-schedule-label {
+  display: inline-flex;
+  padding: 0.18em 0.7em;
+  border-radius: 2em;
+  font-weight: bold;
+}
+.correspondence tbody td:last-child {
+  font-weight: bold;
+}
+.correspondence :is(table a, .apply-link),
+.addition .details a,
+.application-card a,
+.class-detail-prose a,
+.purchase-banner a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.correspondence .apply-link {
+  margin-top: 0.85em;
+}
+.correspondence .local-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+.addition .class-course-card {
+  padding: 1.55em;
+}
+.course-head {
+  background: #f6eff9;
+  border-left: 4px solid #704b83;
+  padding: 1em 1.25em;
+}
+.course-head :is(h3, h2) {
+  font-size: 1.45em;
+  margin: 0 !important;
+}
+.course-head p {
+  margin-top: 0.5em !important;
+}
+.addition .correspondence-course-section h4 {
+  font-size: 1.24em;
+}
+.addition .numbered {
+  list-style: decimal;
+}
+.addition .treatments-overview-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.addition .treatments-overview-card {
+  display: grid;
+  background: white;
+  align-items: center;
+  padding: 0;
+}
+.addition a.treatments-overview-card {
+  padding: 0.8em;
+  font-size: 1.1em;
+}
+
+.addition .card-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.addition .download-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4em;
+  justify-content: space-between;
+  padding: 1.5em 1em;
+}
+.addition .download-card-title {
+  white-space: pre-line;
+  text-align: center;
+  font-size: 1.08em;
+}
+.download-card .button {
+  padding: 0.75em 0.3em;
+  font-size: 0.92em;
+}
+.addition .prose-block p + p {
+  margin-top: 0.85em;
+}
+.addition .news-page-head {
+  padding: 1.5em 1.6em;
+  border-bottom: 1px solid #e3d8e7;
+}
+.addition .news-page-title {
+  font-size: 1.4em;
+}
+.addition .news-page-date {
+  font-weight: 500;
+}
+.addition .company-overview-row {
+  grid-template-columns: 2em 18% 1fr;
+  align-items: center;
+}
+.company-overview-icon {
+  display: grid;
+  place-items: center;
+  color: #784886;
+  background: #f5eef7;
+  border-radius: 50%;
+  width: 2.1em;
+  height: 2.1em;
+}
+.addition .product-card,
+.addition .talisman-intro {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  border-radius: 3px;
+}
+.addition :is(.product-image-wrap, figure, .talisman-image) {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: #fffaee;
+  margin: 0;
+  padding: 0.8em;
+}
+.addition :is(.product-card, figure, .talisman-image) img {
+  width: 100%;
+  height: auto;
+  max-width: 320px;
+}
+.addition .product-copy,
+.talisman-intro-copy {
+  align-self: center;
+  padding: clamp(18px, 2.1vw, 36px);
+}
+.product-copy h3 {
+  margin-bottom: 0.75em;
+}
+.addition .product-copy :is(p, li) {
+  font-size: 0.92em;
+}
+.addition .product-copy p + p,
+.addition .talisman-intro-copy p + p {
+  margin-top: 0.48em;
+}
+.dvd-list {
+  padding-left: 1.4em;
+}
+.addition .price-list,
+.talisman-price {
+  padding-left: 0.75em;
+  border-left: 3px solid #ae8041;
+  font-size: 1.22em;
+  font-weight: bold;
+  margin: 1em 0 0;
+}
+.addition :is(.purchase-banner, .talisman-title-row, .application-card) {
+  display: flex;
+  gap: 1.4em;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5em 1.7em;
+  margin-top: 1.5em;
+  border-radius: 16px;
+}
+.purchase-label,
+.intro-label,
+.application-index,
+.sale-period {
+  font-weight: 700;
+}
+.talisman-title-row h2 {
+  font-size: clamp(1.3333rem, 3vw, 2.3111rem);
+}
+.addition .talisman-title-row {
+  padding-inline: 0;
+}
+.sale-period {
+  padding: 0.45em 1em;
+  border-radius: 0.5em;
+}
+.talisman-intro figure figcaption,
+.talisman-detail,
+.featured-note {
+  font-size: 0.92em;
+}
+.talisman-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: #e6dde1 !important;
+  margin-top: 1.6em;
+}
+.addition .talisman-card {
+  display: grid;
+  position: relative;
+  grid-template-columns: 30% 1fr;
+  gap: 1em;
+  align-items: center;
+  padding: 1.45em;
+  background: white;
+}
+.talisman-card .talisman-image {
+  padding: 0;
+  background: white;
+}
+.talisman-card .talisman-number {
+  position: absolute;
+  top: 0.5em;
+  left: 0.5em;
+  display: grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  font-weight: bold;
+}
+.talisman-copy {
+  display: grid;
+  gap: 0.65em;
+  justify-items: start;
+}
+.talisman-card.is-featured {
+  grid-column: 1/-1;
+}
+.talisman-card.is-featured .talisman-number {
+  position: static;
+}
+.addition .application-card {
+  justify-content: start;
+}
+.application-index {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.1em;
+}
+
+.addition .contact-cta-form {
+  width: min(91%, 700px);
+  margin: auto;
+  display: grid;
+  gap: 0.8em;
+  padding: clamp(18px, 2vw, 32px);
+}
+.contact-cta-form label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+.contact-cta-form :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  background: #fdfbfe;
+  border: 1px solid #af9fb4;
+}
+.contact-cta-actions {
+  text-align: center;
+}
+.contact-cta-actions button,
+.send-here {
+  padding: 0.7em 3em;
+  border-radius: 35px;
+  background: #f4eaf8;
+  cursor: pointer;
+}
+@media (max-width: 1060px) {
+  .addition .card-grid,
+  .addition .talisman-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .addition .product-list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .addition {
+    font-size: 0.9156rem;
+  }
+  .addition .courses .local-links,
+  .addition .treatments-overview-grid,
+  .addition .talisman-grid,
+  .addition .news-page-row,
+  .addition .private-instruction-row,
+  .addition .talisman-intro {
+    grid-template-columns: 1fr;
+    gap: 0.7em;
+  }
+  .addition .summary strong {
+    font-size: 1.2em;
+  }
+  .addition .talisman-intro img {
+    max-width: 190px;
+  }
+  .addition .talisman-title-row,
+  .addition .purchase-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6em;
+  }
+  .addition
+    :is(
+      .news-page-row,
+      .news-page-head,
+      .private-instruction-row,
+      .class-course-card,
+      .courses a.summary,
+      .application-card,
+      .purchase-banner
+    ) {
+    padding: 1em;
+  }
+  .addition .company-overview-row {
+    padding: 1em;
+    grid-template-columns: 2em auto;
+    gap: 0.5em 0.8em;
+  }
+  .company-overview-values {
+    grid-column: 1/-1;
+  }
+  .addition .card-grid {
+    gap: 0.6em;
+  }
+  .addition .download-card {
+    padding: 1em 0.45em;
+  }
+  .addition .download-card-title {
+    font-size: 0.8889rem;
+  }
+  .addition .download-card .button {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+  .addition .correspondence :is(table, tbody) {
+    display: block;
+  }
+  .correspondence thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .correspondence tr {
+    display: grid;
+    grid-template-columns: 4em 1fr;
+    align-items: center;
+    padding: 0.95em;
+    gap: 0.4em;
+  }
+  .correspondence :is(td, th) {
+    padding: 0;
+  }
+  .correspondence tbody td:nth-child(n + 3) {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5em;
+  }
+  .correspondence tbody td:nth-child(n + 3):before {
+    content: attr(data-label);
+    font-weight: 500;
+  }
+  .correspondence .local-links {
+    gap: 0.5em;
+  }
+  .correspondence .local-links a {
+    width: 100%;
+  }
+  .addition .news-page-title {
+    font-size: 1.17em;
+  }
+  .addition :is(.correspondence h2, .prose-block h2) {
+    font-size: 1.32em;
+  }
+}
+@media (max-width: 480px) {
+  .addition .product-card {
+    grid-template-columns: 32% 1fr;
+  }
+  .addition .product-image-wrap {
+    padding: 0.4em;
+  }
+  .addition .product-copy {
+    padding: 1em 0.82em;
+  }
+  .addition .price-list {
+    padding-left: 0.45em;
+    font-size: 1.1em;
+  }
+  .addition .talisman-card {
+    padding: 1em;
+  }
+  .addition .talisman-card.is-featured {
+    grid-template-columns: 1fr;
+  }
+}
+.addition .courses .times b {
+  display: inline-block;
+}
+@media (max-width: 760px) {
+  .addition .course-head h3 {
+    font-size: 1.25em;
+  }
+  .addition .courses .schedule h4 span {
+    font-size: 0.94em;
+  }
+  .addition .product-copy :is(p, li) {
+    font-size: 0.8889rem;
+  }
+}
+.addition .send-here {
+  padding: 0.68em 0.5em;
+  font-size: 0.8889rem;
+  text-wrap: balance;
+}
+.addition .news-page-title {
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+@media (max-width: 360px) {
+  .addition .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .addition .download-card {
+    padding: 1em 1.5em;
+    gap: 0.8em;
+  }
+}
+
+/* 新中野教室 */
+@media (min-width: 1061px) {
+  .page-shell .container.courses {
+    width: min(90%, 1120px);
+  }
+}
+.addition .container.courses {
+  font-family:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, "Yu Gothic Medium", "Noto Sans JP",
+    "Noto Sans CJK JP", sans-serif;
+  margin-top: 0 !important;
+  padding-top: 1.5em;
+  gap: 2em;
+}
+.courses :is(.venue-intro, .class-detail-info-panel) {
+  border-color: rgba(70, 45, 88, 0.22);
+  border-radius: 18px;
+}
+.courses .venue-intro > div {
+  padding: 2em;
+}
+.courses .venue-intro h2:after {
+  width: 45px;
+  background: #b88255;
+  margin: 0.5em 0;
+}
+.courses .venue-intro p {
+  line-height: 1.85;
+}
+.addition .courses .local-links {
+  gap: 1em;
+}
+.addition .courses a.summary {
+  padding: 1.5em;
+  gap: 0.5em;
+  border: 1px solid rgba(70, 45, 88, 0.22);
+  border-top: 5px solid #704b83;
+  border-radius: 16px;
+  box-shadow: none;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.courses .summary strong {
+  font-size: 1.4em;
+}
+.courses .summary .jump {
+  border-radius: 0.5em;
+  padding: 0.55em;
+  margin-top: 0.4em;
+}
+.courses .summary small,
+.courses h3 small {
+  display: inline-block;
+  font-size: 0.9rem;
+}
+.courses .class-detail-info-panel {
+  display: grid;
+  border-radius: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.courses .class-detail-info-panel > h2 {
+  font-size: 1.75em;
+  padding: 1rem 1.4rem;
+}
+.courses .class-detail-info-row {
+  grid-template-columns: 22fr 78fr;
+  gap: 0.7em 1.3em;
+  padding: 1.25em 1.4em;
+}
+.courses .class-detail-info-row h3 {
+  line-height: 1.5;
+  gap: normal;
+}
+.addition .courses .class-detail-prose {
+  gap: 0.75em;
+}
+.courses .class-detail-prose h4 {
+  font-size: 1.15em;
+  line-height: 1.75;
+}
+.courses .class-detail-prose p {
+  line-height: 1.95;
+}
+.courses .class-detail-prose ul {
+  padding-left: 1.35em;
+  margin: 0.5em 0;
+}
+.courses .class-detail-prose a {
+  display: inline;
+}
+.courses .schedule {
+  border-left: 4px solid #704b83;
+  padding: 0.8em 1em;
+  border-radius: 0;
+}
+.courses .back {
+  display: inline-block;
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+  margin: 0;
+  padding: 0.65em 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 760px) {
+  .courses .venue-intro > div,
+  .addition .courses a.summary,
+  .courses .class-detail-info-row {
+    padding: 1em;
+  }
+  .courses .class-detail-info-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .courses .summary strong {
+    font-size: 1.2em;
+  }
+  .courses .summary small,
+  .courses h3 small {
+    font-size: 0.8rem;
+  }
+  .courses .class-detail-info-panel > h2 {
+    font-size: clamp(1.0222rem, 5.4vw, 1.2889rem);
+    padding: 0.75em 0.85em;
+    text-wrap: balance;
+  }
+  .courses .class-detail-prose h4 {
+    text-wrap: balance;
+  }
+  .courses .schedule {
+    padding: 0.7em;
+  }
+  .courses .summary b,
+  .courses .schedule h4 span {
+    white-space: nowrap;
+  }
+}
+
+.download-card .button {
+  width: 100%;
+  margin: 0;
+}
+.addition .contact-cta-section > .container {
+  width: 100%;
+  margin-top: 0 !important;
+}

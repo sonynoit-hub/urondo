@@ -1,0 +1,575 @@
+/* Individual classroom edits */
+.ginza .class-detail-syllabus-card > #monday-syllabus + h3,
+.ginza .class-detail-syllabus-card > #syllabus + .subjects h3 {
+  color: #704b83;
+}
+.ginza nav#class-list > a {
+  background: #fff;
+  border-color: #926718;
+  color: #805900;
+}
+.ginza nav#class-list > a::after {
+  color: inherit;
+}
+.ginza nav#class-list > a:is(:hover, :focus-visible) {
+  background: #fff5dc;
+  color: #694600;
+  border-color: #805900;
+}
+/* Therapy overview */
+main .qigong.ur-intro,
+.ur-guide {
+  --purple: #51315e;
+  --gold: #875d11;
+  --soft: #f8f4fa;
+  --line: #e2dbe4;
+  box-sizing: border-box;
+  width: min(88%, 1020px);
+  max-width: 1020px;
+  margin: 0 auto;
+  color: var(--purple);
+  font-size: clamp(0.8889rem, 1.32vw, 1.0044rem);
+  letter-spacing: 0.025em;
+  line-height: 1.9;
+}
+main .qigong.ur-intro {
+  padding: 46px 0 76px;
+}
+main .qigong.ur-intro > section,
+main .ur-intro .office {
+  max-width: 100%;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+main .ur-intro p,
+main .ur-guide p {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  letter-spacing: inherit;
+  line-height: 1.9;
+}
+main .ur-intro p + p,
+.ur-guide .ur-fold p + p {
+  margin-top: 0.75em;
+}
+main .ur-intro .services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  padding: 28px 0;
+  margin: 34px 0;
+  border-block: 1px solid var(--line);
+}
+main .ur-intro .services > section {
+  display: block;
+  min-width: 0;
+  position: relative;
+  padding: 0 clamp(18px, 2vw, 30px);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  text-align: left;
+}
+main .ur-intro .services > section:first-child {
+  padding-left: 0;
+}
+main .ur-intro .services > section:last-child {
+  padding-right: 0;
+}
+main .ur-intro .services > section + section {
+  border-left: 1px solid var(--line);
+}
+main .ur-intro .services h2 {
+  font-size: 1.3em;
+  border: none;
+  line-height: 1.5;
+  padding: 0;
+  margin: 0 0 18px;
+  text-align: left;
+}
+main .ur-intro .services h2 a:hover {
+  text-decoration-thickness: 2px;
+}
+main .ur-intro .services h2 a {
+  display: inline;
+  color: var(--gold);
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  text-decoration-color: #b78b55;
+}
+main .ur-intro .services h2 :is(svg, span[aria-hidden]),
+main .ur-intro .services h2:before,
+main .ur-intro .services h2 a:after {
+  display: none;
+}
+main .ur-intro .office a {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.ur-guide {
+  padding-bottom: 72px;
+}
+.ur-guide .ur-jump {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 36px;
+  justify-content: center;
+  padding: 20px 0;
+}
+main .ur-jump a {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 1.55;
+  color: var(--purple);
+  padding: 6px 8px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: #baa0c2;
+}
+.ur-jump a span {
+  display: inline-block;
+  letter-spacing: 0;
+}
+.ur-jump a + a {
+  border-left: 1px solid var(--line);
+}
+.ur-guide .ur-jump a:hover {
+  color: var(--gold);
+}
+.ur-guide section.content-section {
+  background: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+main .ur-guide .content-section > .container {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+}
+.ur-guide .home-section-heading {
+  display: block;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+main .ur-guide h2,
+.ur-guide .home-section-heading h2 {
+  font-size: clamp(1.2rem, 2.15vw, 1.6444rem);
+  line-height: 1.45;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0 0 20px;
+  text-align: left;
+  padding: 0;
+  border: 0;
+}
+main .ur-guide h3 {
+  font-size: 1.13em;
+  color: var(--purple);
+  font-weight: 700;
+  margin: 0 0 6px;
+  letter-spacing: 0.03em;
+}
+main .ur-guide article {
+  display: block;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  max-width: 100%;
+  border-radius: 0;
+  background: transparent;
+}
+main .ur-guide :is(.ur-block, .ur-end) {
+  margin-bottom: 52px;
+}
+.ur-guide .ur-block .home-section-heading::before,
+.ur-guide .home-section-heading h2::after,
+.ur-guide .home-section-heading h2::before {
+  display: none;
+}
+main .ur-guide .in-person-pricing-card,
+main .ur-guide .in-person-schedule-place {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: none;
+  background: white;
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+.ur-guide .in-person-pricing-card .in-person-pricing-row {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: #fff;
+}
+.ur-guide .in-person-pricing-row + .in-person-pricing-row {
+  border-top: 1px solid var(--line);
+}
+.ur-guide .in-person-pricing-row > div {
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+.ur-guide .in-person-pricing-row > div > :is(p, strong) {
+  display: flex;
+  align-items: center;
+  padding: 14px 24px;
+  text-align: left;
+  color: var(--purple);
+  background: none;
+  font: inherit;
+  line-height: 1.7;
+  letter-spacing: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ur-guide .in-person-pricing-row > div > p {
+  background: var(--soft);
+  font-weight: 700;
+}
+.ur-guide .in-person-pricing-row:first-child strong {
+  font-size: 1.12em;
+  font-weight: 700;
+}
+.ur-guide .in-person-pricing-row > p {
+  padding: 0 24px 18px calc(22% + 24px);
+  background: linear-gradient(90deg, var(--soft) 22%, white 22%);
+  font-size: 0.96em;
+}
+.ur-guide .in-person-schedule-grid,
+.ur-guide .remote-download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: none;
+  margin: 0;
+}
+.ur-guide .in-person-schedule-place h3 {
+  padding: 14px 20px;
+  background: var(--soft);
+  margin: 0;
+}
+.ur-guide .in-person-schedule-place .in-person-schedule-rows {
+  display: block;
+  padding: 0 18px;
+}
+.ur-guide .in-person-schedule-place .in-person-schedule-row {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+}
+.ur-guide .in-person-schedule-row + .in-person-schedule-row {
+  border-top: 1px solid var(--line);
+}
+.ur-guide .in-person-schedule-row ul {
+  list-style: none;
+  display: block;
+  padding: 0;
+  margin: 0;
+  text-align: right;
+}
+.ur-guide .in-person-schedule-row li {
+  font: inherit;
+  font-size: 0.94em;
+  line-height: 1.85;
+  color: inherit;
+  letter-spacing: 0;
+  padding: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+.ur-guide .in-person-schedule-row li:before {
+  display: none;
+}
+.ur-guide :is(.in-person-flow-list, .remote-application-steps, .remote-precaution-list, .about-science-list) {
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+main
+  .ur-guide
+  :is(.in-person-flow-item, .remote-application-step, .remote-precaution-item, .about-science-item) {
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr);
+  gap: 1em;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+main .ur-guide .about-science-item {
+  grid-template-columns: 6em 1fr;
+}
+.ur-guide .in-person-flow-marker,
+.ur-guide .remote-precaution-item p:first-child,
+.ur-guide .about-science-item p:first-child {
+  color: var(--gold);
+  background: none;
+  line-height: 1.8;
+  font-size: 1.04em;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  font-weight: bold;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+.ur-guide .in-person-flow-marker:after,
+.ur-guide .in-person-flow-marker:before {
+  display: none;
+}
+.ur-guide .in-person-flow-copy a,
+.ur-guide .in-person-example-list a {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ur-guide .remote-download-grid a {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  background: var(--purple);
+  padding: 18px 24px;
+  border-radius: 12px;
+  border: 0;
+  color: white;
+  font-weight: 500;
+  text-align: left;
+  gap: 2px;
+  text-decoration: none;
+}
+.ur-guide .remote-download-grid a:hover {
+  background: #704b83;
+}
+.ur-guide .remote-download-grid a > * {
+  color: white;
+  line-height: 1.65;
+}
+.ur-guide .remote-download-grid a strong {
+  font-size: 1.13em;
+}
+.ur-guide .remote-download-grid a span {
+  font-size: 0.94em;
+}
+.ur-guide .ur-folds {
+  padding-top: clamp(12px, 1.7vw, 24px);
+  margin: 0;
+}
+.ur-guide .ur-folds + .ur-jump {
+  background: #faf4fb;
+}
+.ur-guide .ur-fold > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.ur-guide .ur-fold > summary:after {
+  flex: none;
+}
+.ur-guide details.ur-fold {
+  border-bottom: 1px solid var(--line);
+}
+.ur-guide .ur-fold > summary {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  cursor: pointer;
+  font-size: 1.08em;
+  font-weight: 700;
+  line-height: 1.6;
+  padding: 21px 0;
+}
+.ur-guide .ur-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.ur-guide .ur-fold > summary:after {
+  content: "＋";
+  font-size: 1.25em;
+  color: var(--gold);
+}
+.ur-guide .ur-fold[open] > summary:after {
+  content: "−";
+}
+.ur-guide .ur-fold > section {
+  padding-bottom: 26px;
+}
+.ur-guide .ur-fold :is(.in-person-lead-flow, .remote-method-card, .in-person-example-list) {
+  max-width: none;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+.ur-guide .ur-end .treatments-overview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 28px;
+}
+.ur-guide .ur-end .treatments-card-title-link {
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+@media (max-width: 850px) {
+  .ur-guide .in-person-schedule-grid,
+  .ur-guide .remote-download-grid {
+    grid-template-columns: 1fr;
+  }
+  main .qigong.ur-intro {
+    padding-block: 28px 45px;
+  }
+}
+@media (max-width: 740px) {
+  main .ur-intro .services {
+    grid-template-columns: 1fr;
+    padding: 0;
+    margin: 24px 0;
+  }
+  main .ur-intro .services > section {
+    padding: 22px 0;
+  }
+  main .ur-intro .services > section + section {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  main .ur-intro .services h2 {
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 640px) {
+  main .ur-guide {
+    width: 90%;
+    padding-bottom: 20px;
+  }
+  .ur-guide .ur-jump a:first-child:has(span:only-child) {
+    flex: 0.62;
+  }
+  .ur-guide .ur-jump {
+    margin-bottom: 24px;
+    padding: 13px 0;
+  }
+  main .ur-guide .ur-jump a {
+    font-size: clamp(0.7511rem, 3.7vw, 0.8444rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 4px;
+    line-height: 1.8;
+    text-underline-offset: 3px;
+  }
+  main .ur-guide :is(.ur-block, .ur-end) {
+    margin-bottom: 34px;
+  }
+  .ur-guide .in-person-pricing-row > div {
+    grid-template-columns: 5.7em 1fr;
+  }
+  .ur-guide .in-person-pricing-row > div > :is(p, strong) {
+    padding: 13px 11px;
+  }
+  .ur-guide .in-person-pricing-row:first-child strong {
+    font-size: 1em;
+    text-wrap: balance;
+  }
+  .ur-guide .in-person-pricing-row > p {
+    background: white;
+    padding: 13px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .ur-guide .in-person-schedule-place .in-person-schedule-rows {
+    padding: 0 12px;
+  }
+  .ur-guide .in-person-schedule-place .in-person-schedule-row {
+    grid-template-columns: auto 1fr;
+    gap: 4px;
+  }
+  .ur-guide .in-person-schedule-row li {
+    font-size: clamp(0.7378rem, 3.8vw, 0.8889rem);
+  }
+  main .ur-guide :is(.in-person-flow-item, .remote-application-step, .remote-precaution-item) {
+    grid-template-columns: 2.4em 1fr;
+    gap: 8px;
+    padding: 16px 0;
+  }
+  main .ur-guide .about-science-item {
+    display: block;
+  }
+  .ur-guide .remote-download-grid {
+    gap: 12px;
+  }
+  .ur-guide .ur-end .treatments-overview-grid {
+    gap: 16px;
+    font-size: 0.8089rem;
+  }
+}
+.ur-guide .in-person-pricing-row:first-child > div > strong {
+  display: block;
+  align-self: center;
+  text-wrap: wrap;
+}
+.ur-guide .ur-amount {
+  display: inline-block;
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  .ur-guide .in-person-pricing-row > div {
+    grid-template-columns: 5em 1fr;
+  }
+  .ur-guide .in-person-pricing-row > div > :is(p, strong) {
+    padding-inline: 8px;
+  }
+  .ur-guide .in-person-schedule-place .in-person-schedule-row {
+    grid-template-columns: 1fr;
+  }
+  .ur-guide .in-person-schedule-row ul {
+    text-align: left;
+  }
+}
+
+/* Each schedule uses its own height. Extra space goes above the aligned buttons. */
+#class-list.ur-class-schedule .summary {
+  grid-template-rows: auto auto 1fr auto;
+  align-items: start;
+}
+#class-list.ur-class-schedule .ur-trial-note {
+  display: block;
+  font-size: 0.8889rem;
+  line-height: 1.75;
+  margin-top: 0.25em;
+  text-wrap: pretty;
+}

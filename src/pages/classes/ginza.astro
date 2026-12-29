@@ -12,7 +12,7 @@ const groups = [
 ---
 
 <MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.title} subtitle={page.heroIntro} />
+  <PageHero landscape="garden2" title={page.title} subtitle={page.heroIntro} />
 
   <div class="container ginza">
     <VenueIntro
@@ -41,7 +41,7 @@ const groups = [
                     <p>{monday.frequency}</p>
                     <p class="enrollment">{page.enrollment}</p>
                   </div>
-                  <div>
+                  <div class="instructor">
                     <h3>講師</h3>
                     <p><strong>{monday.teacher}</strong></p>
                   </div>
@@ -61,7 +61,7 @@ const groups = [
                       <p>{course.frequency}</p>
                       <p class="enrollment">{page.enrollment}</p>
                     </div>
-                    <div>
+                    <div class="instructor">
                       <h3>講師</h3>
                       <p>
                         {course.teachers.map((teacher, i) => (
@@ -133,150 +133,3 @@ const groups = [
     })}
   </div>
 </MainLayout>
-
-<style>
-  .ginza, .group {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  .ginza {
-    padding-top: 1.5rem;
-  }
-
-  .classes, .subjects {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
-  .course {
-    --tone: var(--accent);
-    --tint: var(--surface-alt);
-    background: var(--surface);
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    overflow: hidden;
-  }
-
-  .monday > .classes {
-    padding: 0;
-    gap: 0;
-  }
-
-  .monday .classes > div {
-    padding: 1.1rem 1.25rem;
-  }
-
-  h2, h3, p {
-    margin: 0;
-  }
-
-  .course h2 {
-    --heading-color: var(--gold-light);
-    background: var(--tone);
-    font-size: 1.4rem;
-    padding: 0.8rem 1.25rem;
-  }
-
-  .course > div {
-    padding: 1.1rem 1.25rem;
-  }
-
-  .schedule {
-    background: var(--tint);
-  }
-
-  .course h3, .class-detail-syllabus-card h3, .class-detail-info-row h3 {
-    color: var(--tone, var(--accent));
-    font-size: 1.1rem;
-    letter-spacing: normal;
-  }
-
-  .course p {
-    margin-top: 0.35rem;
-    text-wrap: pretty;
-  }
-
-  .course .enrollment {
-    word-break: keep-all;
-  }
-
-  .course strong, .schedule span, small {
-    display: inline-block;
-  }
-
-  .schedule span {
-    margin-left: 0.45em;
-  }
-
-  small {
-    font-size: var(--label-size);
-  }
-
-  nav {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  a {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  nav a {
-    flex: 1 0 auto;
-    background: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: 9px;
-    text-align: center;
-    text-decoration: none;
-    padding: 0.6rem;
-  }
-
-  nav a:hover, nav a:focus-visible {
-    background: var(--accent);
-    color: white;
-  }
-
-  nav a::after {
-    content: " ↓";
-  }
-
-  ul {
-    padding-left: 1.25rem;
-    margin: 0.75rem 0 0;
-  }
-
-  .back {
-    justify-self: start;
-    padding-block: 0.5rem;
-  }
-
-  @media (max-width: 880px) {
-    .classes, .subjects, .class-detail-info-row {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .course > div, .monday .classes > div, .class-detail-info-row, .class-detail-syllabus-card {
-      padding: 1rem;
-    }
-
-    nav {
-      gap: 0.4rem;
-    }
-
-    nav a {
-      padding-inline: 0.25rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    #class-list a {
-      flex-basis: 100%;
-    }
-  }
-</style>

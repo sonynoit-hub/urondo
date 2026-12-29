@@ -6,7 +6,7 @@ import page from "../../content/treatments-private-instruction";
 ---
 
 <MainLayout title={page.title} description={page.heroIntro}>
-  <PageHero title={page.title} subtitle={page.heroIntro} />
+  <PageHero landscape="water1" title={page.title} subtitle={page.heroIntro} />
 
   <div class="container content-section">
     <div class="private-instruction-card">
@@ -33,49 +33,3 @@ import page from "../../content/treatments-private-instruction";
 
   <TreatmentNav currentHref="/treatments/private-instruction" />
 </MainLayout>
-
-<style>
-  .private-instruction-row {
-    grid-template-columns: 11rem minmax(0, 1fr);
-  }
-
-  h2, p, ul {
-    margin: 0;
-  }
-
-  h2, strong, a {
-    color: var(--accent);
-    font-size: 1.1rem;
-    font-weight: 700;
-  }
-
-  .details {
-    display: grid;
-    gap: 0.65rem;
-    line-height: 1.9;
-  }
-
-  ul {
-    padding-left: 1.25em;
-    font-weight: 600;
-  }
-
-  li::marker {
-    color: var(--gold-text);
-  }
-
-  a {
-    justify-self: start;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    overflow-wrap: anywhere;
-  }
-
-  @media (max-width: 48rem) {
-    .private-instruction-row {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.5rem;
-      padding: 1rem;
-    }
-  }
-</style>

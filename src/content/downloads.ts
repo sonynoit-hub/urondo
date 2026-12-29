@@ -1,7 +1,7 @@
 import type { PageData } from "./types";
 
 const downloads: PageData = {
-  title: "申込書ダウード",
+  title: "申込書ダウンロード",
   description: "既存の申込書ダウンロードページ。",
   heroTitle: "申込書ダウンロード",
   heroIntro: "各種申込書とオンライン入力ページをご利用いただけます。",

@@ -5,7 +5,7 @@ import page from "../../content/classes-correspondence";
 ---
 
 <MainLayout title={page.title} description={page.heroIntro}>
-  <PageHero title={page.title} subtitle={page.heroIntro} />
+  <PageHero landscape="paper0" title={page.title} subtitle={page.heroIntro} />
 
   <div class="container correspondence">
     <section aria-labelledby="comparison">
@@ -21,7 +21,7 @@ import page from "../../content/classes-correspondence";
                 <td><span class="class-detail-schedule-label">{course.level}</span></td>
                 <th scope="row"><a href={`#${course.id}`}>{course.name}</a></th>
                 {[course.standard, course.maximum, course.fee].map((value, index) => (
-                  <td><span class="mobile-label" aria-hidden="true">{page.columns[index + 2]}</span>{value}</td>
+                  <td data-label={page.columns[index + 2]}>{value}</td>
                 ))}
               </tr>
             ))}
@@ -36,7 +36,7 @@ import page from "../../content/classes-correspondence";
       <div class="class-course-stack">
         {page.courses.map((course) => (
           <article class="class-course-card correspondence-course-card" aria-labelledby={course.id}>
-            <header>
+            <header class="course-head">
               <h3 id={course.id} tabindex="-1">{course.level}｜{course.name}</h3>
               <p>標準受講期間：{course.standard}（最長{course.maximum}）</p>
               <p>受講料：{course.fee}（税込）</p>
@@ -58,7 +58,7 @@ import page from "../../content/classes-correspondence";
                 </section>
               ))}
             </div>
-            <nav aria-label={`${course.level}コースの関連リンク`}>
+            <nav class="local-links" aria-label={`${course.level}コースの関連リンク`}>
               <a href="#comparison">コース一覧に戻る</a>
               <a href="#application">お申し込み方法を見る</a>
             </nav>
@@ -68,7 +68,7 @@ import page from "../../content/classes-correspondence";
     </section>
 
     <section id="application" class="class-course-card correspondence-course-card" tabindex="-1" aria-labelledby="application-title">
-      <header>
+      <header class="course-head">
         <h2 id="application-title">{page.applicationTitle}</h2>
       </header>
       <div class="correspondence-course-section">
@@ -80,155 +80,3 @@ import page from "../../content/classes-correspondence";
     </section>
   </div>
 </MainLayout>
-
-<style>
-  .correspondence {
-    display: grid;
-    gap: 1.5rem;
-    padding-top: 1.5rem;
-    line-height: 1.85;
-  }
-
-  h2, h3, h5, p, ul {
-    margin: 0;
-  }
-
-  h2 {
-    font-size: clamp(1.35rem, 3vw, 1.8rem);
-  }
-
-  .correspondence > section > h2 {
-    margin-bottom: 1rem;
-  }
-
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    text-align: left;
-  }
-
-  th, td {
-    padding: 1rem;
-  }
-
-  thead {
-    background: var(--accent);
-    color: white;
-  }
-
-  tr + tr, nav {
-    border-top: 1px solid var(--border);
-  }
-
-  td:last-child, strong, a, h5 {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .mobile-label {
-    display: none;
-  }
-
-  a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .apply-link, nav a {
-    display: inline-block;
-    padding-block: 0.6rem;
-  }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    column-gap: 1rem;
-  }
-
-  .correspondence-course-card {
-    width: 100%;
-  }
-
-  header {
-    padding: 1rem 1.2rem;
-    background: var(--surface-alt);
-    border-left: 4px solid var(--accent);
-  }
-
-  header h2, header h3 {
-    color: var(--accent);
-    font-size: clamp(1.2rem, 2vw, 1.5rem);
-  }
-
-  header h3 {
-    margin-bottom: 0.5rem;
-  }
-
-  .correspondence-course-section h4 {
-    font-size: 1.2rem;
-    letter-spacing: normal;
-  }
-
-  h5 {
-    font-size: 1.05rem;
-  }
-
-  ul {
-    padding-left: 1.4rem;
-  }
-
-  .numbered {
-    padding-left: 0;
-    list-style: none;
-  }
-
-  li + li {
-    margin-top: 0.4rem;
-  }
-
-  @media (max-width: 920px) {
-    thead {
-      position: absolute;
-      clip-path: inset(50%);
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
-
-    table, tbody {
-      display: block;
-    }
-
-    tr {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0.45rem 0.75rem;
-      padding: 1rem;
-      align-items: center;
-    }
-
-    th, td {
-      padding: 0;
-    }
-
-    td:not(:first-child) {
-      grid-column: 1 / -1;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-    }
-
-    .mobile-label {
-      display: inline;
-      color: var(--muted);
-    }
-  }
-
-  @media (max-width: 560px) {
-    header, .correspondence-course-card {
-      padding: 1rem;
-    }
-  }
-</style>

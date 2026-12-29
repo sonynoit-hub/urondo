@@ -2,67 +2,35 @@
 import { footerNav, mainNav, site } from "../content/site";
 import { toAsciiDigits } from "../utils/text";
 
-const isHome = Astro.url.pathname === "/";
 const phoneHref = `tel:${toAsciiDigits(site.phone)}`;
 const [postalCode, ...addressParts] = site.address.split(" ");
 const addressLine = addressParts.join(" ");
-const supportLabels = new Set(["お問い合わせ", "お知らせ"]);
-const footerMainNav = mainNav.filter((item) => !supportLabels.has(item.label));
-const footerSupportNav = [
-  ...mainNav
-    .filter((item) => supportLabels.has(item.label))
-    .map((item) => ({ label: item.label, href: item.href ?? "/" })),
-  ...footerNav
-];
 ---
 
-{isHome ? (
-  <footer class="landing-footer">
-    <div class="footer-inner">
-      <div class="contact-row">
-        <a class="home-brand" href="#top">{site.name}</a>
-        <p>{postalCode}<br />{addressLine}</p>
-        <p><a href={phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
-      </div>
-      <nav aria-label="フッターメニュー">
-        {[...mainNav, ...footerNav].map((item) => (
-          <a href={item.href}>{item.label}</a>
-        ))}
-      </nav>
+<footer class="landing-footer">
+  <div class="footer-inner">
+    <div class="contact-row">
+      <a class="home-brand" href="/">
+        {site.name}
+      </a>
+      <p>
+        {postalCode}
+        <br />
+        {addressLine}
+      </p>
+      <p>
+        <a href={phoneHref}>{site.phone}</a>
+        <br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
     </div>
-  </footer>
-) : (
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-company">
-        <p class="footer-title">{site.name}</p>
-        <p>
-          <span class="footer-number">{postalCode}</span><br />
-          {addressLine}
-        </p>
-        <p><a class="footer-number" href={phoneHref}>{site.phone}</a></p>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-      </div>
-
-      <nav aria-label="Footer main navigation">
-        <ul class="footer-links">
-          {footerMainNav.map((item) => {
-            const href = item.href ?? item.children?.[0]?.href;
-            return href && <li><a href={href}>{item.label}</a></li>;
-          })}
-        </ul>
-      </nav>
-
-      <nav aria-label="Footer support navigation">
-        <ul class="footer-links">
-          {footerSupportNav.map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-    </div>
-  </footer>
-)}
+    <nav aria-label="フッターメニュー">
+      {[...mainNav, ...footerNav].map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</footer>
 
 <style>
   .landing-footer {
@@ -70,7 +38,11 @@ const footerSupportNav = [
     color: #49265c;
     border-top: 1px solid #e5dae9;
     padding: 52px 0 36px;
-    font: 500 16px/1.8 "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", Meiryo, sans-serif;
+    font:
+      500 16px/1.8 "Hiragino Kaku Gothic ProN",
+      "Yu Gothic Medium",
+      Meiryo,
+      sans-serif;
     letter-spacing: 0.045em;
   }
 
@@ -79,7 +51,8 @@ const footerSupportNav = [
     margin: auto;
   }
 
-  .contact-row, .landing-footer nav {
+  .contact-row,
+  .landing-footer nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -92,7 +65,10 @@ const footerSupportNav = [
   }
 
   .home-brand {
-    font: 700 clamp(26px, 2.12vw, 34px)/1.2 "Yu Mincho", "Hiragino Mincho ProN", serif;
+    font:
+      700 clamp(26px, 2.12vw, 34px)/1.2 "Yu Mincho",
+      "Hiragino Mincho ProN",
+      serif;
     letter-spacing: 0.09em;
   }
 
@@ -111,13 +87,25 @@ const footerSupportNav = [
   }
 
   @media (max-width: 1150px) {
-    .footer-inner { width: 88%; }
+    .footer-inner {
+      width: 88%;
+    }
   }
 
   @media (max-width: 760px) {
-    .landing-footer { padding: 36px 0; }
-    .contact-row { flex-direction: column; align-items: flex-start; gap: 16px; }
-    .home-brand { font-size: 22px; }
-    .landing-footer nav { gap: 12px 20px; }
+    .landing-footer {
+      padding: 36px 0;
+    }
+    .contact-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .home-brand {
+      font-size: 22px;
+    }
+    .landing-footer nav {
+      gap: 12px 20px;
+    }
   }
 </style>

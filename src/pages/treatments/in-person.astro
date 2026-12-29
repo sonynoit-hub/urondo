@@ -17,20 +17,20 @@ const flowSteps = flowSection
   ? [
       {
         title: "お問い合わせ",
-        paragraphs: flowSection.paragraphs?.slice(0, 3) ?? []
+        paragraphs: flowSection.paragraphs?.slice(0, 3) ?? [],
       },
       {
         title: "ご来館・問診票記入",
-        paragraphs: flowSection.paragraphs?.slice(3, 4) ?? []
+        paragraphs: flowSection.paragraphs?.slice(3, 4) ?? [],
       },
       {
         title: "施術",
-        paragraphs: flowSection.paragraphs?.slice(4, 5) ?? []
+        paragraphs: flowSection.paragraphs?.slice(4, 5) ?? [],
       },
       {
         title: "施術後の説明・次回予約",
-        paragraphs: flowSection.paragraphs?.slice(5, 7) ?? []
-      }
+        paragraphs: flowSection.paragraphs?.slice(5, 7) ?? [],
+      },
     ]
   : [];
 
@@ -38,137 +38,177 @@ const scheduleGroups = [
   {
     location: "新中野事務所",
     rows: [
-      { label: "午前の施術", day: "月・火・木・土", times: ["１０：３０～１１：００", "１１：００～１１：３０", "１１：３０～１２：００", "１２：００～１２：３０"] },
-      { label: "午後の施術", day: "土曜日", times: ["１５：００～１５：３０", "１５：３０～１６：００"] }
-    ]
+      {
+        label: "午前の施術",
+        day: "月・火・木・土",
+        times: [
+          "１０：３０～１１：００",
+          "１１：００～１１：３０",
+          "１１：３０～１２：００",
+          "１２：００～１２：３０",
+        ],
+      },
+      { label: "午後の施術", day: "土曜日", times: ["１５：００～１５：３０", "１５：３０～１６：００"] },
+    ],
   },
   {
     location: "銀座事務所",
     rows: [
-      { label: "午前の施術", day: "水曜日", times: ["１０：３０～１１：００", "１１：００～１１：３０", "１１：３０～１２：００", ""] },
-      { label: "午後の施術", day: "月曜日", times: ["１６：３０～１７：００", "１７：００～１７：３０"] }
-    ]
-  }
+      {
+        label: "午前の施術",
+        day: "水曜日",
+        times: ["１０：３０～１１：００", "１１：００～１１：３０", "１１：３０～１２：００", ""],
+      },
+      { label: "午後の施術", day: "月曜日", times: ["１６：３０～１７：００", "１７：００～１７：３０"] },
+    ],
+  },
 ];
 ---
 
 <MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
+  <PageHero landscape="mist0" title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
 
-  {introSection && (
-    <section class="content-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading">
-          <h2>{introSection.title}</h2>
-        </div>
-
-        <div class="in-person-lead-flow">
-          {introSection.paragraphs?.map((paragraph, index) => (
-            <p class:list={[index === 0 ? "in-person-lead" : "in-person-text"]}>{paragraph}</p>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {flowSection && (
-    <section class="content-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading">
-          <h2>{flowSection.title}</h2>
-        </div>
-
-        <div class="in-person-flow-list">
-          {flowSteps.map((step, index) => (
-            <article class="in-person-flow-item">
-              <div class="in-person-flow-marker">{toFullWidthDigits(String(index + 1).padStart(2, "0"))}</div>
-              <div class="in-person-flow-copy">
-                <h3>{step.title}</h3>
-                {step.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {page.pricing && page.pricing.length > 0 && (
-    <section class="content-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading">
-          <h2>料金</h2>
-        </div>
-
-        <div class="in-person-pricing-card">
-          {page.pricing.map((item) => (
-            <div class:list={["in-person-pricing-row", !item.note && "is-simple"]}>
-              <div>
-                <p class="about-bullet-index">{item.label}</p>
-                <strong>{item.value}</strong>
-              </div>
-              {item.note && <p>{item.note}</p>}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {page.schedule && page.schedule.length > 0 && (
-    <section class="content-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading">
-          <h2>施術実施時間</h2>
-        </div>
-
-        <div class="in-person-schedule-grid">
-          {scheduleGroups.map((group) => (
-            <article class="in-person-schedule-place">
-              <h3>{group.location}</h3>
-              <div class="in-person-schedule-rows">
-                {group.rows.map((row) => (
-                  <div class="in-person-schedule-row">
-                    <div>
-                      <p class="about-bullet-index">{row.label}</p>
-                      <strong>{row.day}</strong>
-                    </div>
-                    <ul>
-                      {row.times.map((time) => (
-                        <li class:list={[time === "" && "is-empty-slot"]} aria-hidden={time === "" ? "true" : undefined}>
-                          {time}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+  <div class="ur-guide">
+    <div class="ur-folds">
+      {introSection && (
+        <details class="ur-fold">
+          <summary>{introSection.title}</summary>
+          <section class="content-section">
+            <div class="container">
+              <div class="in-person-lead-flow">
+                {introSection.paragraphs?.map((paragraph, index) => (
+                  <p class:list={[index === 0 ? "in-person-lead" : "in-person-text"]}>{paragraph}</p>
                 ))}
               </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+            </div>
+          </section>
+        </details>
+      )}
+      {examplesSection && (
+        <details class="ur-fold">
+          <summary>{examplesSection.title}</summary>
+          <section class="content-section">
+            <div class="container">
+              <div class="home-section-heading narrow-heading in-person-example-heading">
+                {examplesSection.paragraphs?.map((paragraph) => (
+                  <p class="section-lead">{paragraph}</p>
+                ))}
+              </div>
 
-  {examplesSection && (
-    <section class="content-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading in-person-example-heading">
-          <h2>{examplesSection.title}</h2>
-          {examplesSection.paragraphs?.map((paragraph) => <p class="section-lead">{paragraph}</p>)}
-        </div>
+              <div class="in-person-example-list">
+                {examplesSection.bullets?.map((example) => (
+                  <details class="in-person-example-item">
+                    <summary>{getExampleTitle(example)}</summary>
+                    <p>{getExampleBody(example)}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        </details>
+      )}
+    </div>
+    <nav class="ur-jump" aria-label="ページ内のご案内">
+      <a href="#ur-price">
+        <span>料金</span>
+      </a>
+      <a href="#ur-times">
+        <span>施術実施</span>
+        <span>時間</span>
+      </a>
+      <a href="#ur-flow">
+        <span>通院念力気功の</span>
+        <span>流れ</span>
+      </a>
+    </nav>
+    {page.pricing && page.pricing.length > 0 && (
+      <section id="ur-price" class="content-section ur-block ur-price">
+        <div class="container">
+          <div class="home-section-heading narrow-heading">
+            <h2>料金</h2>
+          </div>
 
-        <div class="in-person-example-list">
-          {examplesSection.bullets?.map((example) => (
-            <details class="in-person-example-item">
-              <summary>{getExampleTitle(example)}</summary>
-              <p>{getExampleBody(example)}</p>
-            </details>
-          ))}
+          <div class="in-person-pricing-card">
+            {page.pricing.map((item) => (
+              <div class:list={["in-person-pricing-row", !item.note && "is-simple"]}>
+                <div>
+                  <p class="about-bullet-index">{item.label}</p>
+                  <strong>
+                    {item.value
+                      .split(/([０-９]+円（税.）)$/u)
+                      .map((part, index) => (index === 1 ? <span class="ur-amount">{part}</span> : part))}
+                  </strong>
+                </div>
+                {item.note && <p>{item.note}</p>}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
-  )}
+      </section>
+    )}
 
-  <TreatmentNav currentHref="/treatments/in-person" />
+    {page.schedule && page.schedule.length > 0 && (
+      <section id="ur-times" class="content-section ur-block ur-times">
+        <div class="container">
+          <div class="home-section-heading narrow-heading">
+            <h2>施術実施時間</h2>
+          </div>
+
+          <div class="in-person-schedule-grid">
+            {scheduleGroups.map((group) => (
+              <article class="in-person-schedule-place">
+                <h3>{group.location}</h3>
+                <div class="in-person-schedule-rows">
+                  {group.rows.map((row) => (
+                    <div class="in-person-schedule-row">
+                      <div>
+                        <p class="about-bullet-index">{row.label}</p>
+                        <strong>{row.day}</strong>
+                      </div>
+                      <ul>
+                        {row.times.map((time) => (
+                          <li
+                            class:list={[time === "" && "is-empty-slot"]}
+                            aria-hidden={time === "" ? "true" : undefined}
+                          >
+                            {time}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {flowSection && (
+      <section id="ur-flow" class="content-section ur-block ur-flow">
+        <div class="container">
+          <div class="home-section-heading narrow-heading">
+            <h2>{flowSection.title}</h2>
+          </div>
+
+          <div class="in-person-flow-list">
+            {flowSteps.map((step, index) => (
+              <article class="in-person-flow-item">
+                <div class="in-person-flow-marker">{toFullWidthDigits(String(index + 1).padStart(2, "0"))}</div>
+                <div class="in-person-flow-copy">
+                  <h3>{step.title}</h3>
+                  {step.paragraphs.map((paragraph) => (
+                    <p>{paragraph}</p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <TreatmentNav currentHref="/treatments/in-person" />
+  </div>
 </MainLayout>

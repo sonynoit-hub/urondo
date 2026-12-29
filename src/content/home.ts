@@ -2,7 +2,6 @@ import type { PageData } from "./types";
 
 type PhilosophyContent = {
   title: string;
-  statement: string;
   promises: string[];
   paragraphs: string[];
 };
@@ -25,7 +24,6 @@ const home: HomePageData = {
   ],
   philosophy: {
     title: "私たちの理念",
-    statement: "東方の生命の智慧を通じて、健康・長寿・幸福が調和する社会を創る。",
     promises: [
       " お茶のように、深く温かく、人の心を癒す存在であること。",
       " 龍が象徴する「見えざる気」の力で、人々の内なる生命力を呼び覚ますこと。"

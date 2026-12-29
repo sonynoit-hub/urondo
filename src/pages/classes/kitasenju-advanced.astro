@@ -18,12 +18,12 @@ const images = [
 ---
 
 <MainLayout title={page.title} description={`${page.title}の開講日、場所、受講料、申込方法と修練の内容。`}>
-  <PageHero title="北千住上級者向け特別師範教室" subtitle={page.heroIntro} />
+  <PageHero landscape="water2" title="北千住上級者向け特別師範教室" subtitle={page.heroIntro} />
   <div class="container advanced">
     <VenueIntro
       overview={page.overview}
-      src="/images/source-extracted/classes-overview/classes-overview-03.png"
-      alt="受講者が体を動かしている北千住教室の様子"
+      src="/images/kitasenju/venue.webp"
+      alt="仏像と赤い椅子が並ぶ北千住教室の内観"
     />
 
     <div class="class-detail-info-panel">
@@ -39,7 +39,7 @@ const images = [
         <h2>受講料</h2>
         <div>
           {page.fees.map((fee) => (
-            <div class="fee">
+            <div class="amount">
               <p>{fee.text}</p>
               <strong>{fee.tax}</strong>
               {fee.note && <p>{fee.note}</p>}
@@ -82,85 +82,3 @@ const images = [
     </section>
   </div>
 </MainLayout>
-
-<style>
-  .advanced {
-    display: grid;
-    gap: 2rem;
-    padding-top: 1.5rem;
-    line-height: 1.85;
-  }
-
-  h2, p {
-    margin: 0;
-  }
-
-  h2 {
-    color: var(--accent);
-    font-size: clamp(1.3rem, 2.4vw, 1.65rem);
-    margin-bottom: 0.75rem;
-  }
-
-  .class-detail-info-row h2 {
-    font-size: 1.1rem;
-    color: var(--gold-text);
-    margin: 0;
-  }
-
-  .fee + .fee {
-    border-top: 1px solid var(--border);
-    margin-top: 0.8rem;
-    padding-top: 0.8rem;
-  }
-
-  strong, a {
-    color: var(--accent);
-  }
-
-  a {
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .materials {
-    text-align: center;
-    margin-bottom: 1rem;
-  }
-
-  .materials img {
-    margin: 1.25rem auto;
-    height: auto;
-    border-radius: 14px;
-  }
-
-  .advanced :global(.class-detail-poster-grid) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .card p + p {
-    margin-top: 0.75rem;
-  }
-
-  ul {
-    margin-bottom: 0;
-    padding-left: 1.5rem;
-  }
-
-  @media (max-width: 960px) {
-    .advanced :global(.class-detail-poster-grid) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 560px) {
-    .advanced :global(.class-detail-poster-card) {
-      padding: 0.4rem;
-      border-radius: 12px;
-    }
-
-    .card, .class-detail-info-row {
-      padding: 1rem;
-    }
-  }
-</style>

@@ -1,0 +1,231 @@
+/* Shared text colors. Keep title contrast on both paper and plum backgrounds. */
+:root {
+  --ur-gold: #885b06;
+  --ur-ink: #49265c;
+  --ur-plum: #5b3274;
+  --ur-light: #f3eafa;
+  --ur-bright: #ffe39d;
+  --ur-deep: #603972;
+}
+body {
+  --plum: var(--ur-plum);
+  color: var(--ur-ink);
+  font-weight: 500;
+}
+body :is(.page-shell, .inner-body),
+body
+  :is(.page-shell, .inner-body)
+  :not(.class-detail-lightbox *):is(
+    p,
+    li,
+    dd,
+    dt,
+    time,
+    td,
+    small,
+    label,
+    figcaption,
+    blockquote,
+    strong,
+    b,
+    span,
+    button,
+    input,
+    textarea,
+    summary,
+    a
+  ),
+body
+  :is(
+    .in-person-flow-marker,
+    .class-detail-syllabus-note,
+    .private-instruction-row,
+    .about-bullet-index,
+    .remote-download-grid a > *,
+    .ur-guide .ur-jump a
+  ) {
+  color: var(--ur-ink) !important;
+}
+
+body
+  :is(
+    .button,
+    .contact-cta-submit,
+    .remote-download-grid a,
+    .ur-guide .remote-download-grid a,
+    .lessons a:hover,
+    .ginza nav:not(#class-list) a:hover,
+    .ginza .back:hover,
+    .addition .treatments-overview-card.is-current,
+    .download-card-footer a
+  ) {
+  background: var(--ur-light) !important;
+  border: 1px solid #916ba2 !important;
+  color: var(--ur-ink) !important;
+}
+body :is(.button, .contact-cta-submit, .remote-download-grid a, .download-card-footer a):hover {
+  background: #eadcf4 !important;
+}
+body :is(a, button, summary):focus-visible {
+  outline: 3px solid #975d00;
+  outline-offset: 4px;
+}
+main.interior
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    summary,
+    .heading,
+    .venues > a,
+    .summary > strong,
+    .location-address > strong,
+    .class-detail-poster-grid button,
+    .purchase-label,
+    .intro-label,
+    .application-index,
+    .company-overview-row .about-bullet-index,
+    .news-page-title,
+    .treatments-card-title-link
+  ),
+main.interior
+  :is(h1, h2, h3, h4, h5, h6, summary, .heading, .class-detail-poster-grid button)
+  :is(span, strong, a, b, small),
+body .page-hero[data-landscape] .page-hero-inner :is(h1, h2) {
+  color: var(--ur-gold) !important;
+  font-weight: 700;
+}
+main.interior .page-hero[data-landscape] .page-hero-inner :is(h1, h2) {
+  text-shadow:
+    0 1px 3px #fffbef,
+    0 0 14px #fffbefba;
+  word-break: auto-phrase;
+}
+main.interior :is(.course, .class-detail-info-panel) > h2,
+main.interior .courses .class-detail-info-panel > h2 {
+  background: var(--ur-deep);
+  color: var(--ur-bright) !important;
+}
+main.interior .ginza nav#class-list > a,
+main.interior .ginza nav#class-list > a span {
+  color: var(--ur-gold) !important;
+  background: #fff;
+  border-color: var(--ur-gold);
+}
+main.interior .ginza nav#class-list > a:hover {
+  background: #fff6df;
+}
+main.interior .ginza .class-detail-syllabus-card > #monday-syllabus + h3,
+main.interior .ginza .class-detail-syllabus-card > #syllabus + .subjects h3 {
+  color: #704b83 !important;
+}
+main.interior :is(.ur-guide, .ur-intro) {
+  --purple: var(--ur-ink);
+  --gold: var(--ur-gold);
+}
+body .class-detail-schedule-label,
+body .talisman-number,
+body .sale-period,
+body .purchase-banner,
+body .application-card,
+body .correspondence-summary-panel thead th {
+  background: #f7f0fa !important;
+  color: var(--ur-ink) !important;
+}
+
+main.interior .page-hero[data-landscape] p {
+  opacity: 1;
+  text-shadow:
+    0 1px 3px #fffaf4,
+    0 0 9px #fff8ed;
+}
+@media (min-width: 721px) {
+  main.interior .page-hero[data-landscape] {
+    --fade: linear-gradient(90deg, #fff7edf0, #fff7ede3 32%, #fff7edb8 49%, #fff7ed00 72%);
+  }
+}
+@media (max-width: 760px) {
+  main.interior :is(.course, .class-detail-info-panel) > h2 {
+    font-size: clamp(1.0667rem, 5.4vw, 1.2889rem);
+  }
+  main.interior :is(p, li, td, dd, label) {
+    line-height: 1.85;
+  }
+  main.interior :is(.page-hero-inner p, .inner-body p, .class-detail-syllabus-note, .location-routes li) {
+    font-size: 0.8889rem;
+  }
+}
+main.interior .ginza .course > h2,
+main.interior .ginza .course > h2 span {
+  color: var(--ur-bright) !important;
+}
+main.interior .courses .schedule h4 span {
+  color: var(--ur-ink) !important;
+  display: inline-block;
+}
+main.interior .ur-guide .ur-end .treatments-card-title-link {
+  color: var(--ur-ink) !important;
+}
+main.interior .course .instructor :is(strong, p) {
+  color: var(--ur-ink) !important;
+}
+
+/* Keep link text readable in original-site navigation, forms and download cards. */
+body
+  :is(
+    .contact-cta-form .contact-cta-actions button,
+    .addition .treatments-overview-card.is-current,
+    .application-card a,
+    .purchase-banner a,
+    .correspondence .local-links a,
+    .class-detail-info-panel .back,
+    .remote-download-grid a,
+    .qigong .services h2 a
+  ) {
+  background-color: var(--ur-light) !important;
+  background-image: none !important;
+  color: var(--ur-ink) !important;
+}
+main.interior .qigong .services h2 a {
+  background: transparent !important;
+  color: var(--ur-gold) !important;
+}
+main.interior .page-hero[data-landscape] .page-hero-inner p {
+  font-weight: 500;
+}
+
+/* 新中野教室 — retain the original course colors below the page banner. */
+main.interior .container.courses {
+  --ur-ink: #462d58;
+  --ur-gold: #805900;
+  --ur-deep: #704b83;
+  --ur-bright: #ffe29a;
+  color: var(--ur-ink);
+  font-weight: 400;
+}
+main.interior .container.courses .summary {
+  font-weight: 400;
+}
+main.interior .container.courses .summary .jump {
+  background: #704b83 !important;
+  color: white !important;
+  border: 0 !important;
+}
+main.interior .container.courses .summary:hover .jump {
+  background: #593868 !important;
+}
+main.interior .container.courses .class-detail-prose p {
+  color: #513e5c !important;
+}
+main.interior .container.courses :is(h4, .back, .class-detail-prose a) {
+  color: #704b83 !important;
+}
+main.interior .container.courses :is(.summary .jump, .back, h4, p) :is(span, strong) {
+  color: inherit !important;
+}
+main.interior .container.courses .back {
+  background: transparent !important;
+}

@@ -6,6 +6,6 @@ import page from "../content/privacy-policy";
 ---
 
 <MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
+  <PageHero landscape="paper0" title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
   <SectionBlock sections={page.sections} />
 </MainLayout>

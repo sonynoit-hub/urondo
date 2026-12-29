@@ -69,8 +69,8 @@ const classes: PageData = {
         "JR北千住駅からバス（北４７）島根町下車、徒歩２分。",
         "東武伊勢崎線 竹ノ塚駅 バス（北４７）島根町下車徒歩２分"
       ],
-      image: "/images/source-extracted/classes-overview/classes-overview-03.png",
-      alt: "受講者が体を動かしている北千住教室の様子",
+      image: "/images/kitasenju/venue.webp",
+      alt: "仏像と赤い椅子が並ぶ北千住教室の内観",
       href: "/classes/kitasenju-advanced"
     }
   ],

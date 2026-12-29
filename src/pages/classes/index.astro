@@ -3,142 +3,69 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import page from "../../content/classes";
 
+import "../../styles/faculty.css";
+
 const [teacherGreetingSection, teacherGoalsSection, teacherSupportSection] = page.sections ?? [];
-const currentPath = Astro.url.pathname;
-const isCurrentPath = (href?: string) =>
-  Boolean(
-    href &&
-    (href === "/" ? currentPath === "/" : currentPath === href || currentPath.startsWith(`${href}/`))
-  );
 ---
 
 <MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle || page.title} subtitle={page.heroIntro ?? page.description} />
-
-  {page.locations && page.locations.length > 0 && (
-    <section class="content-section classes-locations-section">
-      <div class="container">
-        <div class="classes-location-grid">
-          {page.locations.map((location) => (
-            <article class="location-card location-preview-card classes-location-card">
-              {location.href ? (
-                <a class="classes-location-card-link" href={location.href}>
-                  {location.image && (
-                    <figure class="location-card-media">
-                      <img
-                        src={location.image}
-                        alt={location.alt ?? location.name}
-                        width="836"
-                        height="469"
-                        loading="lazy"
-                      />
-                    </figure>
-                  )}
-
-                  <div class="location-card-copy classes-location-name-only">
-                    <h3>{location.name}</h3>
-                  </div>
-                </a>
-              ) : (
-                <>
-                  {location.image && (
-                    <figure class="location-card-media">
-                      <img
-                        src={location.image}
-                        alt={location.alt ?? location.name}
-                        width="836"
-                        height="469"
-                        loading="lazy"
-                      />
-                    </figure>
-                  )}
-
-                  <div class="location-card-copy classes-location-name-only">
-                    <h3>{location.name}</h3>
-                  </div>
-                </>
-              )}
-            </article>
+  <PageHero
+    landscape="garden0"
+    title={page.heroTitle || page.title}
+    subtitle={page.heroIntro ?? page.description}
+  />
+  <div class="inner-body">
+    <div class="venues">
+      {page.locations?.map((location) => (
+        <a href={location.href}>
+          <div>
+            <img src={location.image} alt={location.alt ?? location.name} />
+          </div>
+          {location.name}
+        </a>
+      ))}
+    </div>
+    <section class="faculty">
+      <h2>講師紹介</h2>
+      <p>梁蔭全先生は、来日以来40年にわたり、延べ100万人以上の方々に気功を指導してきました。</p>
+      <div class="faculty-card">
+        <div class="teacher">
+          <h3>{teacherGreetingSection.title}</h3>
+          <div class="profile">
+            <div class="history">
+              {teacherGreetingSection.paragraphs?.map((text) => (
+                <p>{text}</p>
+              ))}
+            </div>
+            <img
+              class="portrait"
+              src="/images/source-extracted/about-liang-qigong/about-liang-qigong-01.jpeg"
+              alt="座禅を組む梁蔭全先生の写真"
+              width="200"
+              height="300"
+            />
+          </div>
+        </div>
+        <div class="teachers">
+          <h3>{teacherSupportSection.title}</h3>
+          {teacherSupportSection.paragraphs?.map((text) => (
+            <p>{text}</p>
           ))}
         </div>
       </div>
-    </section>
-  )}
-
-  {(teacherGreetingSection || teacherGoalsSection || teacherSupportSection) && (
-    <section class="content-section classes-teacher-section">
-      <div class="container">
-        <div class="home-section-heading narrow-heading classes-teacher-heading">
-          <h2>講師紹介</h2>
-          <p class="section-lead">梁蔭全先生は、来日以来40年にわたり、延べ100万人以上の方々に気功を指導してきました。</p>
-        </div>
-
-        <div class="classes-teacher-cards">
-          {(teacherGreetingSection || teacherSupportSection) && (
-            <div class="classes-teacher-card">
-              {teacherGreetingSection && (
-                <div class="classes-teacher-block">
-                  {teacherGreetingSection.title && <h3>{teacherGreetingSection.title}</h3>}
-                  <div class="about-profile-grid">
-                    <div>
-                      {teacherGreetingSection.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-                    </div>
-
-                    <figure class="about-profile-figure">
-                      <img
-                        src="/images/source-extracted/about-liang-qigong/about-liang-qigong-01.jpeg"
-                        alt="座禅を組む梁蔭全先生の写真"
-                        width="200"
-                        height="300"
-                        loading="eager"
-                      />
-                    </figure>
-                  </div>
-                </div>
-              )}
-
-              {teacherSupportSection && (
-                <div class="classes-teacher-block classes-teacher-support">
-                  {teacherSupportSection.title && <h3>{teacherSupportSection.title}</h3>}
-                  {teacherSupportSection.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-                </div>
-              )}
-            </div>
-          )}
-
-          {teacherGoalsSection && (
-            <div class="classes-teacher-card">
-              <div class="classes-teacher-block classes-teacher-goals">
-                {teacherGoalsSection.title && <h3>{teacherGoalsSection.title}</h3>}
-                {teacherGoalsSection.bullets && (
-                  <ul>
-                    {teacherGoalsSection.bullets.map((bullet) => <li>{bullet}</li>)}
-                  </ul>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {page.cards && page.cards.length > 0 && (
-    <section class="content-section classes-subpage-nav-section">
-      <div class="container">
-        <div class="classes-subpage-nav">
-          {page.cards.map((card) => (
-            <a
-              class:list={["classes-subpage-button", isCurrentPath(card.href) && "is-current"]}
-              href={card.href ?? "#"}
-              aria-current={isCurrentPath(card.href) ? "page" : undefined}
-            >
-              {card.title}
-            </a>
+      <section class="faculty-card goals">
+        <h3>{teacherGoalsSection.title}</h3>
+        <ul>
+          {teacherGoalsSection.bullets?.map((text) => (
+            <li>{text}</li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </section>
     </section>
-  )}
-
+    <nav class="lessons" aria-label="教室一覧">
+      {page.cards?.map((card) => (
+        <a href={card.href}>{card.title}</a>
+      ))}
+    </nav>
+  </div>
 </MainLayout>

@@ -38,8 +38,8 @@ const referenceImagesJson = JSON.stringify(referenceImages);
             height={image.height ?? 841}
             loading="lazy"
           />
+          {image.title && <span>{image.title}</span>}
         </button>
-        {image.title && <figcaption>{image.title}</figcaption>}
       </figure>
     ))}
   </div>
@@ -63,7 +63,7 @@ const referenceImagesJson = JSON.stringify(referenceImages);
       </button>
 
       <figure class="class-detail-lightbox-figure">
-        <img class="class-detail-lightbox-image" src="" alt="" width="605" height="841" />
+        <img class="class-detail-lightbox-image" src={referenceImages[0]?.src} alt="" width="605" height="841" />
       </figure>
 
       <button class="class-detail-lightbox-nav" type="button" data-lightbox-next aria-label="次の資料を見る">

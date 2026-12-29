@@ -2,75 +2,186 @@
 interface Props {
   title: string;
   subtitle: string;
-  variant?: "green" | "yellow";
+  landscape?:
+    | "garden0"
+    | "garden1"
+    | "garden2"
+    | "water0"
+    | "water1"
+    | "water2"
+    | "paper0"
+    | "paper1"
+    | "paper2"
+    | "mist0"
+    | "mist2"
+    | "life1";
 }
 
-const { title, subtitle, variant = "green" } = Astro.props;
+const { title, subtitle, landscape = "garden0" } = Astro.props;
 ---
 
-<section class:list={["page-hero", variant === "yellow" && "page-hero-yellow"]}>
+<section
+  class="page-hero"
+  data-landscape={landscape}
+  style={{ "--artwork": `url("/images/headers/${landscape}.webp")` }}
+>
   <div class="container page-hero-inner">
     <h1>{title}</h1>
-    <p>{subtitle}</p>
+    {subtitle && <p>{subtitle}</p>}
   </div>
 </section>
 
 <style>
-  .page-hero {
-    --heading-color: var(--gold-light);
-    background:
-      radial-gradient(circle at 84% 20%, #b8825538, transparent 22rem),
-      linear-gradient(135deg, var(--accent-deep), var(--accent));
-    color: #fff;
+  .page-hero[data-landscape] {
+    --paper: #fff6ea;
+    --fade: linear-gradient(
+      90deg,
+      rgba(255, 248, 238, 0.64),
+      rgba(255, 248, 238, 0.82) 28%,
+      rgba(255, 248, 238, 0.69) 41%,
+      rgba(255, 248, 238, 0.03) 65%,
+      transparent 76%
+    );
+    box-sizing: border-box;
+    position: relative;
+    display: grid;
+    align-items: center;
     overflow: hidden;
-    padding: clamp(1.8rem, 4vw, 3rem) 0;
-    position: relative;
-  }
-
-  .page-hero::after {
-    border: 1px solid rgba(229, 208, 164, 0.2);
-    border-radius: 50%;
-    content: "";
-    height: 24rem;
-    position: absolute;
-    right: -8rem;
-    top: -13rem;
-    width: 24rem;
-  }
-
-  .page-hero-inner {
-    position: relative;
-    z-index: 1;
-  }
-
-  .page-hero h1 {
-    font-size: clamp(1.6rem, 4.25vw, 3rem);
-    letter-spacing: 0.035em;
-    line-height: 1.35;
+    min-height: clamp(244px, 17.9vw, 370px);
+    padding: 38px 0;
     margin: 0;
-  }
-
-  .page-hero p {
-    color: #faf2ff;
-    font-size: 1rem;
-    line-height: 1.8;
-    margin: 0.85rem 0 0;
-    max-width: 56rem;
-  }
-
-  .page-hero-yellow {
-    --heading-color: var(--gold-text);
     background:
-      radial-gradient(circle at 84% 20%, #fff9db99, transparent 22rem),
-      linear-gradient(135deg, #fff5d6, #f6d880);
-    color: var(--gold-text);
+      var(--fade),
+      var(--artwork) 66% center/cover no-repeat,
+      var(--paper);
+    border: 0;
+    isolation: isolate;
+    text-align: left;
   }
-
-  .page-hero-yellow::after {
-    border-color: rgba(128, 89, 0, 0.2);
+  .page-hero[data-landscape]::before,
+  .page-hero[data-landscape]::after {
+    content: none;
   }
-
-  .page-hero-yellow p {
-    color: var(--text);
+  .page-hero[data-landscape] .page-hero-inner {
+    box-sizing: border-box;
+    width: min(84%, 1232px);
+    max-width: none;
+    display: block;
+    margin: 0 auto;
+    padding: 0;
+    text-align: left;
+  }
+  .page-hero[data-landscape] .page-hero-inner :is(h1, h2) {
+    font:
+      600 clamp(2.0889rem, 3.55vw, 3.5556rem)/1.36 "Yu Mincho",
+      "YuMincho",
+      "Hiragino Mincho ProN",
+      "Noto Serif CJK JP",
+      serif;
+    color: #43264f;
+    letter-spacing: 0.09em;
+    max-width: 63%;
+    text-shadow: 0 1px 10px #fffaf49c;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    text-wrap: balance;
+  }
+  .page-hero[data-landscape] .page-hero-inner :is(h1, h2)::after {
+    content: "";
+    display: block;
+    width: 68px;
+    height: 2px;
+    margin-top: 16px;
+    background: linear-gradient(90deg, #ab6e1e, #e6b968 85%, transparent);
+  }
+  .page-hero[data-landscape] .page-hero-inner p {
+    max-width: min(53%, 35em);
+    font-size: clamp(0.8889rem, 1.28vw, 1.0933rem);
+    font-weight: 500;
+    line-height: 1.95;
+    letter-spacing: 0.04em;
+    color: #3f3044;
+    text-shadow: 0 1px 6px #fffaf3;
+    padding: 0;
+    margin: 15px 0 0;
+    text-wrap: balance;
+    opacity: 1;
+  }
+  .page-hero[data-landscape] .page-hero-inner p:empty {
+    display: none;
+  }
+  .page-hero[data-landscape="water2"] .page-hero-inner :is(h1, h2) {
+    font-size: clamp(1.6rem, 2.72vw, 2.8444rem);
+    max-width: 58%;
+  }
+  @media (min-width: 1800px) {
+    .page-hero[data-landscape] {
+      background-size:
+        cover,
+        100% 100%,
+        auto;
+    }
+  }
+  @media (max-width: 1120px) and (min-width: 721px) {
+    .page-hero[data-landscape] .page-hero-inner {
+      width: 88%;
+    }
+    .page-hero[data-landscape] {
+      --fade: linear-gradient(90deg, #fff7ecf5 4%, #fff7ecdc 38%, #fff7ec99 53%, transparent 72%);
+      background-position:
+        center,
+        72% 50%,
+        center;
+    }
+    .page-hero[data-landscape] .page-hero-inner p {
+      max-width: 57%;
+    }
+  }
+  @media (max-width: 720px) {
+    .page-hero[data-landscape] {
+      --height: clamp(138px, 33vw, 182px);
+      min-height: 0;
+      padding: 30px 0 calc(var(--height) - 16px);
+      background:
+        linear-gradient(to bottom, var(--paper), transparent 46%) center bottom/100% var(--height) no-repeat,
+        var(--artwork) 85% bottom/auto var(--height) no-repeat,
+        var(--paper);
+    }
+    .page-hero[data-landscape] .page-hero-inner {
+      width: 88%;
+    }
+    .page-hero[data-landscape] .page-hero-inner :is(h1, h2) {
+      font-size: clamp(1.6rem, 7vw, 2rem);
+      letter-spacing: 0.07em;
+      max-width: 100%;
+    }
+    .page-hero[data-landscape] .page-hero-inner :is(h1, h2)::after {
+      width: 48px;
+      margin-top: 12px;
+    }
+    .page-hero[data-landscape] .page-hero-inner p {
+      max-width: none;
+      font-size: 0.8889rem;
+      margin-top: 12px;
+      line-height: 1.8;
+    }
+    .page-hero[data-landscape="water2"] .page-hero-inner :is(h1, h2) {
+      font-size: clamp(1.2622rem, 5.7vw, 1.6rem);
+      max-width: 100%;
+      letter-spacing: 0.035em;
+    }
+  }
+  .page-hero[data-landscape] .page-hero-inner p {
+    word-break: auto-phrase;
+  }
+  @media (min-width: 721px) {
+    .page-hero[data-landscape="garden0"] .page-hero-inner p {
+      max-width: min(57%, 26.7em);
+      text-wrap: wrap;
+    }
+    .page-hero[data-landscape="paper0"] {
+      --fade: linear-gradient(90deg, #fff7ecb3, #fff7ecd9 36%, #fff7ec82 52%, transparent 70%);
+    }
   }
 </style>

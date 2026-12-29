@@ -6,6 +6,6 @@ import page from "../../content/downloads";
 ---
 
 <MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
+  <PageHero landscape="paper2" title={page.heroTitle} subtitle={page.heroIntro ?? page.description} />
   <DownloadBlock items={page.downloads} />
 </MainLayout>

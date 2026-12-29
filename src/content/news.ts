@@ -12,7 +12,7 @@ export const fallbackNewsItems: NewsItem[] = [
   {
     date: "2026/7/24",
     title: "2026年秘伝呪符申込受付開始の知らせ",
-    href: "/downloads"
+    href: "/related-products#talisman-application"
   }
 ];
 

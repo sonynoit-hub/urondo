@@ -6,7 +6,7 @@ import page from "../../content/classes-shin-nakano";
 ---
 
 <MainLayout title={page.title} description={page.description}>
-  <PageHero title={page.title} subtitle={page.heroIntro} />
+  <PageHero landscape="garden1" title={page.title} subtitle={page.heroIntro} />
 
   <div class="container courses">
     <VenueIntro
@@ -15,7 +15,7 @@ import page from "../../content/classes-shin-nakano";
       alt="赤い床と掛け軸が並ぶ新中野教室の内観"
     />
 
-    <nav id="class-list" aria-label="クラスを選ぶ">
+    <nav class="local-links ur-class-schedule" id="class-list" aria-label="クラスを選ぶ">
       {page.courses.map((course) => (
         <a class="summary" href={`#${course.id}`} data-course={course.id}>
           <strong>{course.title}</strong>
@@ -24,8 +24,10 @@ import page from "../../content/classes-shin-nakano";
               <span>{day} <b>{time}</b></span>
             ))}
           </span>
-          <span>{course.teacher}</span>
-          <span>{course.annual}{course.feeUnit && <small>{course.feeUnit}</small>}</span>
+          <span>
+            {course.id === "tuesday-friday" ? "月4回開講（原則第5火曜日・金曜日休講）" : course.schedule[0].frequency}
+            <span class="ur-trial-note">{course.enrollment}</span>
+          </span>
           <span class="jump">講座の詳細を見る <span aria-hidden="true">↓</span></span>
         </a>
       ))}
@@ -104,126 +106,3 @@ import page from "../../content/classes-shin-nakano";
     ))}
   </div>
 </MainLayout>
-
-<style>
-  .courses {
-    display: grid;
-    gap: 2rem;
-    padding-top: 1.5rem;
-  }
-
-  [data-course] {
-    --course-color: var(--accent);
-    --tint: var(--surface-alt);
-  }
-
-  nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .summary {
-    background: white;
-    border: 1px solid var(--border);
-    border-top: 5px solid var(--course-color);
-    border-radius: 16px;
-    display: grid;
-    grid-template-rows: auto 1fr auto auto auto;
-    gap: 0.5rem;
-    padding: clamp(1rem, 2vw, 1.5rem);
-  }
-
-  .summary:hover, .summary:focus-visible {
-    border-color: var(--course-color);
-    background: var(--tint);
-  }
-
-  .summary strong, h4 {
-    color: var(--course-color);
-    font-size: 1.15rem;
-    margin: 0;
-  }
-
-  .summary strong {
-    color: var(--gold-text);
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-  }
-
-  .times > span {
-    display: block;
-  }
-
-  b, h4 span {
-    display: inline-block;
-  }
-
-  .jump, .class-detail-info-panel h2 {
-    background: var(--course-color);
-    color: white;
-    font-weight: 700;
-  }
-
-  .jump {
-    border-radius: 9px;
-    text-align: center;
-    padding: 0.55rem;
-    margin-top: 0.4rem;
-  }
-
-  .class-detail-info-panel h2 {
-    --heading-color: var(--gold-light);
-    margin: 0;
-    font-size: clamp(1.25rem, 3vw, 1.75rem);
-    padding: 1rem 1.4rem;
-  }
-
-  .class-detail-info-row h3 {
-    color: var(--course-color);
-    font-size: 1.1rem;
-    letter-spacing: normal;
-  }
-
-  small {
-    font-size: var(--label-size);
-    display: inline-block;
-  }
-
-  ul {
-    margin: 0.5rem 0;
-    padding-left: 1.35rem;
-  }
-
-  .schedule {
-    background: var(--tint);
-    border-left: 4px solid var(--course-color);
-    padding: 0.8rem 1rem;
-  }
-
-  section a {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .back {
-    display: inline-block;
-    padding-block: 0.65rem;
-  }
-
-  @media (max-width: 880px) {
-    nav, .class-detail-info-row {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .class-detail-info-row {
-      padding: 1rem;
-    }
-
-    .summary strong {
-    color: var(--gold-text);
-      text-wrap: balance;
-    }
-  }
-</style>

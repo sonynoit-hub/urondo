@@ -17,10 +17,19 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
-    <symbol id="lotus" viewBox="0 0 32 32"><path d="M16 25Q6 16 16 4Q26 16 16 25ZM11 13Q8 10 4.5 9.5Q5 21 16 25Q27 21 27.5 9.5Q24 10 21 13M6 17L1.5 16.5Q5 28 16 25Q27 28 30.5 16.5L26 17"/></symbol>
-    <symbol id="palm" viewBox="0 0 32 32"><circle cx="18" cy="10.5" r="4.4"/><path d="M18 1v2M10 3.5l1.6 1.7M7.5 10.5h2.4m16.6 0H29m-4.8-5.3L26 3.5M2 20l5-3q2-1 4 0l3.5 1.3H20q3.5 0 1 3H13M21.5 21l6-4.5c2.3-1.4 3.7.8 2 2.5l-8 7q-2 1.8-5 1L8 25.5l-5 2.8"/></symbol>
-    <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1" stroke-width="1.7"/></symbol>
-    <symbol id="bell" viewBox="0 0 24 24"><path d="M4 18c4-4 0-13 8-13s4 9 8 13ZM10 20q2 3 4 0M12 3v2"/></symbol>
+    <symbol id="lotus" viewBox="0 0 32 32">
+      <path d="M16 25Q6 16 16 4Q26 16 16 25ZM11 13Q8 10 4.5 9.5Q5 21 16 25Q27 21 27.5 9.5Q24 10 21 13M6 17L1.5 16.5Q5 28 16 25Q27 28 30.5 16.5L26 17" />
+    </symbol>
+    <symbol id="palm" viewBox="0 0 32 32">
+      <circle cx="18" cy="10.5" r="4.4" />
+      <path d="M18 1v2M10 3.5l1.6 1.7M7.5 10.5h2.4m16.6 0H29m-4.8-5.3L26 3.5M2 20l5-3q2-1 4 0l3.5 1.3H20q3.5 0 1 3H13M21.5 21l6-4.5c2.3-1.4 3.7.8 2 2.5l-8 7q-2 1.8-5 1L8 25.5l-5 2.8" />
+    </symbol>
+    <symbol id="list" viewBox="0 0 24 24">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1" stroke-width="1.7" />
+    </symbol>
+    <symbol id="bell" viewBox="0 0 24 24">
+      <path d="M4 18c4-4 0-13 8-13s4 9 8 13ZM10 20q2 3 4 0M12 3v2" />
+    </symbol>
   </defs>
 </svg>
 
@@ -29,24 +38,34 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     <div class="scene" aria-hidden="true">
       <img src="/images/home/asahi.webp" alt="" width="1983" height="793" fetchpriority="high" />
       {Array.from({ length: 40 }, (_, i) => (
-        <span style={{
-          width: `${2 + (i * 7.33) % 3}px`,
-          left: `${49 + (i * 18.938) % 46}%`,
-          top: `${15 + (i * 13.738) % 68}%`,
-          "animation-delay": `-${(i * 2.71) % 12}s`,
-          "animation-duration": `${4 + i % 6}s`
-        }} />
+        <span
+          style={{
+            width: `${2 + ((i * 7.33) % 3)}px`,
+            left: `${49 + ((i * 18.938) % 46)}%`,
+            top: `${15 + ((i * 13.738) % 68)}%`,
+            "animation-delay": `-${(i * 2.71) % 12}s`,
+            "animation-duration": `${4 + (i % 6)}s`,
+          }}
+        />
       ))}
     </div>
     <div class="intro wrap">
       <div class="message">
-        <p class="lead"><span>{site.name}</span></p>
-        <h1 id="top-message">{page.heroLines.map((line) => <span>{line}</span>)}</h1>
+        <p class="lead">
+          <span>{site.name}</span>
+        </p>
+        <h1 id="top-message">
+          {page.heroLines.map((line) => (
+            <span>{line}</span>
+          ))}
+        </h1>
       </div>
       <nav class="actions" aria-label="事業を選ぶ">
         {programs.map((program, i) => (
           <a href={program.href}>
-            <svg aria-hidden="true"><use href={`#${icons[i]}`} /></svg>
+            <svg aria-hidden="true">
+              <use href={`#${icons[i]}`} />
+            </svg>
             {program.title}
           </a>
         ))}
@@ -57,10 +76,22 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   {latest && (
     <section class="updates" aria-labelledby="latest-title">
       <div class="notices wrap">
-        <h2 id="latest-title"><svg aria-hidden="true"><use href="#bell" /></svg>お知らせ</h2>
+        <h2 id="latest-title">
+          <svg aria-hidden="true">
+            <use href="#bell" />
+          </svg>
+          お知らせ
+        </h2>
         <span class="date">{latest.date}</span>
-        <a class="headline" href={latest.href || "/news"}>{latest.title}</a>
-        <a class="all-news" href="/news"><svg aria-hidden="true"><use href="#list" /></svg>一覧を見る</a>
+        <a class="headline" href={latest.href || "/news"}>
+          {latest.title}
+        </a>
+        <a class="all-news" href="/news">
+          <svg aria-hidden="true">
+            <use href="#list" />
+          </svg>
+          一覧を見る
+        </a>
       </div>
     </section>
   )}
@@ -68,27 +99,59 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   <section class="philosophy" id="philosophy">
     <div>
       <h2 class="heading">{philosophy.title}</h2>
-      <p class="pledge">{philosophy.statement.split(/(?<=、|が)/).map((phrase) => <span>{phrase}</span>)}</p>
     </div>
     <div class="vows">
-      <p>{philosophy.paragraphs[0]}</p>
-      <ul>{philosophy.promises.map((promise) => <li>{promise.trim()}</li>)}</ul>
-      {philosophy.paragraphs.slice(1).map((text) => <p>{text}</p>)}
+      <p>
+        {philosophy.paragraphs[0].split("、").map((text, i) => (
+          <>
+            {i > 0 && (
+              <>
+                、<br />
+              </>
+            )}
+            {text}
+          </>
+        ))}
+      </p>
+      <ul>
+        {philosophy.promises.map((promise) => (
+          <li>
+            {promise.slice(0, promise.lastIndexOf("、") + 1)}
+            <br />
+            {promise.slice(promise.lastIndexOf("、") + 1)}
+          </li>
+        ))}
+      </ul>
+      {philosophy.paragraphs.slice(1).map((text) => (
+        <p>{text}</p>
+      ))}
     </div>
   </section>
 
   <section class="services wrap" id="services">
     <h2 class="heading">事業内容</h2>
     <p class="summary">
-      {programIntro.opening}<strong>{programs[0].title}</strong>と<strong>{programs[1].title}</strong>を通じて、<br />
-      <span>皆さまの</span>{programIntro.ending}
+      {programIntro.opening}
+      <strong>{programs[0].title}</strong>と<strong>{programs[1].title}</strong>を通じて、
+      <br />
+      <span>皆さまの</span>
+      {programIntro.ending}
     </p>
     <div class="pair">
       {programs.map((program, i) => (
         <article>
-          <h3><svg aria-hidden="true"><use href={`#${icons[i]}`} /></svg>{program.title}</h3>
-          {program.paragraphs.map((text) => <p>{text}</p>)}
-          <a class="more" href={program.href} aria-label={`${program.title}の詳細はこちら`}>詳細はこちら</a>
+          <h3>
+            <svg aria-hidden="true">
+              <use href={`#${icons[i]}`} />
+            </svg>
+            {program.title}
+          </h3>
+          {program.paragraphs.map((text) => (
+            <p>{text}</p>
+          ))}
+          <a class="more" href={program.href} aria-label={`${program.title}の詳細はこちら`}>
+            詳細はこちら
+          </a>
         </article>
       ))}
     </div>
@@ -100,7 +163,15 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
       {companyRows.map(({ label, value, href, address }) => (
         <div>
           <dt>{label}</dt>
-          <dd>{href ? <a href={href}>{value}</a> : value}{address && <><br />{address}</>}</dd>
+          <dd>
+            {href ? <a href={href}>{value}</a> : value}
+            {address && (
+              <>
+                <br />
+                {address}
+              </>
+            )}
+          </dd>
         </div>
       ))}
     </dl>
@@ -110,8 +181,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
 <style>
   .landing {
     --heading-color: #885b06;
-    --mincho:
-      "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+    --mincho: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
     background: white;
     color: #49265c;
     font:
@@ -120,6 +190,9 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
       Meiryo,
       sans-serif;
     letter-spacing: 0.045em;
+  }
+  .landing :is(h1, h2, h3) {
+    color: var(--heading-color);
   }
   h1,
   h2,
@@ -180,13 +253,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
   }
   .scene:after {
     content: "";
-    background: linear-gradient(
-      90deg,
-      #fffaebc4,
-      #fff9eb95 32%,
-      #fff5e677 47%,
-      transparent 63%
-    );
+    background: linear-gradient(90deg, #fffaebc4, #fff9eb95 32%, #fff5e677 47%, transparent 63%);
   }
   .scene span {
     position: absolute;
@@ -245,8 +312,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
       0 1px 2px #fffbf1,
       0 0 15px #fff8e9;
   }
-  h1 span,
-  .pledge span {
+  h1 span {
     display: block;
   }
   .actions {
@@ -330,12 +396,6 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     color: var(--text);
     display: grid;
   }
-  .philosophy {
-    grid-template-columns: 2fr 3fr;
-    gap: clamp(32px, 5vw, 72px);
-    background: #f7eff9;
-    padding: clamp(48px, 6.5vw, 96px) max(5%, (100% - 1120px)/2);
-  }
   .heading {
     font: 700 clamp(30px, 2.6vw, 48px)/1.5 var(--mincho);
     letter-spacing: 0.12em;
@@ -348,34 +408,100 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     margin-bottom: 18px;
     background: #c18c3b;
   }
+  .philosophy {
+    display: block;
+    --ur-gold: #805900;
+    --ur-ink: #462d58;
+    --philosophy-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    text-align: center;
+    background: #f7eff9;
+    padding: clamp(48px, 5vw, 80px) 5%;
+    font:
+      400 18px/1.85 "Hiragino Sans",
+      "Hiragino Kaku Gothic ProN",
+      Meiryo,
+      "Yu Gothic Medium",
+      "Noto Sans JP",
+      "Noto Sans CJK JP",
+      sans-serif;
+    letter-spacing: normal;
+    color: var(--ur-ink);
+  }
   .philosophy .heading {
-    font: 700 clamp(28px, 3.1vw, 43.2px)/1.45 var(--display-font);
+    font: 700 clamp(28px, 3.1vw, 43.2px)/1.45 var(--philosophy-serif);
     letter-spacing: 0.08em;
   }
   .philosophy .heading:before {
-    width: 40px;
+    width: 39.6px;
     height: 3px;
-    margin-bottom: 14px;
-    background: var(--gold);
+    margin: 0 auto 14.4px;
+    background: #b88255;
   }
-  .pledge,
-  .vows ul,
-  .vows p:first-child {
+  .philosophy .vows {
+    max-width: 46em;
+    margin: 1.25em auto 0;
+  }
+  .philosophy .vows p {
+    font: inherit;
+  }
+  .philosophy .vows > p:first-child {
     font-weight: 600;
-  }
-  .pledge {
-    margin-top: 27px;
+    text-wrap: balance;
   }
   .vows ul {
-    padding-left: 1.25em;
-    margin: 1em 0 1.4em;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    list-style: none;
+    font-weight: 600;
+    padding: 1.3em 0;
+    margin: 1.4em 0;
+    border-block: 1px solid #b8825566;
   }
   .vows li + li {
-    margin-top: 0.8em;
+    border-left: 1px solid #b8825580;
   }
-  .vows li::marker {
-    content: "― ";
-    color: var(--gold-text);
+  .philosophy .vows > p:last-child {
+    text-align: left;
+    line-height: 1.95;
+    text-wrap: pretty;
+  }
+  @media (max-width: 840px) {
+    .vows ul {
+      grid-template-columns: 1fr;
+      gap: 1em;
+      padding: 1.1em 0;
+    }
+    .vows li + li {
+      border-left: 0;
+    }
+    .vows li + li:before {
+      content: "";
+      display: block;
+      width: 2em;
+      height: 1px;
+      margin: 0 auto 1em;
+      background: #b8825599;
+    }
+    .vows li {
+      text-wrap: balance;
+    }
+  }
+  .vows > p:first-child br {
+    display: none;
+  }
+  @media (max-width: 520px) {
+    .vows > p:first-child br {
+      display: block;
+    }
+  }
+  @media (max-width: 365px) {
+    .vows ul {
+      font-size: 16px;
+      margin-inline: -3vw;
+    }
+    .vows li {
+      word-break: auto-phrase;
+    }
   }
   .services,
   .company {
@@ -522,6 +648,7 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
       font-size: clamp(23px, 7.4vw, 39px);
     }
     .lead {
+      width: min(14em, 100%);
       font-size: 0.65em;
       margin: 0 auto 10px;
     }
@@ -589,13 +716,6 @@ const companyRows = (company.sections?.[0]?.bullets ?? []).map((item) => {
     .philosophy,
     .pair {
       font-size: 17px;
-    }
-    .philosophy {
-      gap: 24px;
-      padding: 46px 6%;
-    }
-    .pledge {
-      margin-top: 16px;
     }
     .summary {
       margin-bottom: 28px;
