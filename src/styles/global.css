@@ -3965,6 +3965,52 @@ summary:focus-visible,
   }
 }
 
+@media (min-width: 1001px) and (max-width: 74em) {
+  .home-page .desktop-nav {
+    display: block;
+  }
+
+  .home-page .mobile-menu {
+    display: none;
+  }
+
+  .home-page .header-row {
+    width: 96%;
+  }
+
+  .home-page .desktop-nav .nav-list {
+    gap: 1.4vw;
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1080px) {
+  .home-page .desktop-nav a {
+    font-size: 0.91rem;
+  }
+
+  .home-page .brand {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .home-page .header-row {
+    width: 93%;
+    min-height: 74px;
+    padding-block: 10px;
+  }
+
+  .home-page .brand {
+    font-size: clamp(18px, 5.43vw, 22px);
+  }
+
+  .home-page .mobile-menu > summary {
+    min-height: 44px;
+    padding-inline: 0.8em;
+    line-height: 1.4;
+  }
+}
+
 @media (max-width: 720px) {
   .remote-precaution-br {
     display: unset;

@@ -24,7 +24,7 @@ const showFloatingNews = currentPath !== "/" && currentPath !== "/contact";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title} | {site.name}</title>
   </head>
-  <body>
+  <body id="top" class:list={[currentPath === "/" && "home-page"]}>
     <Header />
     <main class="page-shell">
       <slot />

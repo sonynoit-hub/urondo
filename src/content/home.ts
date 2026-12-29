@@ -10,7 +10,7 @@ type PhilosophyContent = {
 interface HomePageData extends PageData {
   heroLines: string[];
   philosophy: PhilosophyContent;
-  programIntro: string;
+  programIntro: { opening: string; ending: string };
   programs: { title: string; paragraphs: string[]; href: string }[];
 }
 
@@ -35,8 +35,10 @@ const home: HomePageData = {
       "私たちは、一人ひとりに寄り添うオーダーメイドの健康気功教室と気功療法を通じて、誰もが自らの自然治癒力に気づき、生涯にわたって心身ともに健やかに、輝き続けられるようお手伝いします。誰もが健やかに生き、長寿を喜び、日々の暮らしに幸せを感じながら人生を歩める、豊かで幸せな社会の実現を目指してまいります。"
     ]
   },
-  programIntro:
-    "株式会社烏龍堂は、東方の生命の智慧に基づき、「健康・長寿・幸福」を理念に掲げ、健康気功教室と気功療法を通じて、皆さまが健やかで豊かな暮らしを送れるよう、努めてまいります。",
+  programIntro: {
+    opening: "株式会社烏龍堂は、「健康・長寿・幸福」を理念に掲げ、",
+    ending: "健やかで心豊かな暮らしを支えてまいります。"
+  },
   programs: [
     {
       title: "健康気功教室",
