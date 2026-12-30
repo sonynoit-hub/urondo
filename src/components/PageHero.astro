@@ -6,7 +6,8 @@ interface Props {
     | "garden0"
     | "garden1"
     | "garden2"
-    | "water0"
+    | "qigong-grove"
+    | "qigong-therapy"
     | "water1"
     | "water2"
     | "paper0"
@@ -176,12 +177,59 @@ const { title, subtitle, landscape = "garden0" } = Astro.props;
     word-break: auto-phrase;
   }
   @media (min-width: 721px) {
-    .page-hero[data-landscape="garden0"] .page-hero-inner p {
+    :is(.page-hero[data-landscape="garden0"], .page-hero[data-landscape="qigong-grove"]) .page-hero-inner p {
       max-width: min(57%, 26.7em);
       text-wrap: wrap;
     }
     .page-hero[data-landscape="paper0"] {
       --fade: linear-gradient(90deg, #fff7ecb3, #fff7ecd9 36%, #fff7ec82 52%, transparent 70%);
+    }
+  }
+
+  @media (min-width: 721px) {
+    .page-hero[data-landscape="qigong-grove"] {
+      --grove-fade: linear-gradient(90deg, #fff7ed 16%, #fff7edf7 25%, #fff7edd9 37%, #fff7ed00 55%);
+      min-height: max(244px, 20vw);
+      background: var(--grove-fade), var(--artwork) right 40% / 85% auto no-repeat, var(--paper);
+    }
+    .page-hero[data-landscape="qigong-therapy"] {
+      min-height: max(244px, 18vw);
+      background:
+        linear-gradient(90deg, #fff7ed 35%, #fff7eddb 41%, #fff7ed00 60%),
+        var(--artwork) right 34% / 66% auto no-repeat,
+        var(--paper);
+    }
+  }
+  @media (min-width: 721px) and (max-width: 940px) {
+    .page-hero[data-landscape="qigong-grove"] {
+      --grove-fade: linear-gradient(90deg, #fff7ed 24%, #fff7edf2 33%, #fff7edbb 42%, transparent 54%);
+      background-size: cover, auto 100%, auto;
+    }
+    .page-hero[data-landscape="qigong-grove"] .page-hero-inner p {
+      max-width: 48%;
+    }
+  }
+  @media (max-width: 720px) {
+    .page-hero[data-landscape="qigong-grove"] {
+      --height: 55vw;
+      padding-bottom: var(--height);
+      background:
+        linear-gradient(to bottom, var(--paper), transparent 19%) center bottom / 100% var(--height) no-repeat,
+        var(--artwork) right bottom / auto var(--height) no-repeat,
+        var(--paper);
+    }
+    .page-hero[data-landscape="qigong-therapy"] {
+      --height: min(56vw, 320px);
+      padding-bottom: var(--height);
+      background: var(--paper);
+    }
+    .page-hero[data-landscape="qigong-therapy"]::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: var(--height);
+      z-index: -1;
+      background: linear-gradient(to bottom, var(--paper), transparent 24%), var(--artwork) center 35% / cover no-repeat;
     }
   }
 </style>
